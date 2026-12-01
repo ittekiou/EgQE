@@ -66,9 +66,7 @@ EgQE [camp-us.net](http://camp-us.net)
 
 X [@EZy_Press](https://x.com/EZy_Press)
 
-Discourse BBB’s BBS
-
-[サイト情報 - BOOK BODY Buddies｜BBB @E-Zy](https://ez.discourse.group/about)
+[Discourse BBB’s BBS @E-Zy](https://ez.discourse.group/about)
 
 ---
 
