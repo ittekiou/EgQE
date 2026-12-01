@@ -88,6 +88,8 @@
   .book.memo,.book.memo .bc{width:180px}
   .book.memo:not(.has-image) .bc{aspect-ratio:auto;height:185px;border-top:0;border-radius:1px;box-shadow:0 2px 5px rgba(60,40,20,.08);background:repeating-linear-gradient(to bottom,transparent 0,transparent 23px,var(--line) 24px),var(--paper)}
   .memo .bc .ph{padding:14px;gap:8px}
+  /* 空（Rooom の三部屋の知らせ）のメモは、少しだけ空色の紙 */
+  .book.memo.memo-sky:not(.has-image) .bc{background:repeating-linear-gradient(to bottom,transparent 0,transparent 23px,var(--line) 24px),color-mix(in srgb,var(--paper) 88%,#8fb4d8)}
   .memo .cover-title{font-family:inherit;font-size:13px;line-height:24px;-webkit-line-clamp:5}
   .text-cover:not(.memo) .cover-title{-webkit-line-clamp:3;flex:none}
   .text-cover.source-hatena .cover-title{-webkit-line-clamp:5}
@@ -219,7 +221,7 @@
     <p>No Rail. No Track. Next Nest.</p>
     <p>Now Emulsifying! ／ Half-Cooked, Always. ／ Stocked, Stirred, Fermented.</p>
     <p>共同の野良ラックは <a href="https://www.are.na/dream-no-track-kuykyopogvu/note-rack">note RACK｜Are.na</a> へ。密林書棚は <a href="https://www.are.na/dream-no-track-kuykyopogvu/amazon-laengs">Amazon længs｜Are.na</a> へ。</p>
-    <p>📡 RSS：<a href="feed.xml">ぜんぶ</a>｜<a href="feed-books.xml">新刊本</a>｜<a href="feed-arena.xml">Are.na</a>｜<a href="feed-letters.xml">便り</a>｜<a href="feed-voice.xml">聲</a>｜<a href="feed-blog.xml">Blog</a>｜<a href="feed-monologue.xml">ひとりごと</a>｜<a href="feed-magazines.xml">雑誌</a>｜<a href="feed-papers.xml">紀要</a>｜<a href="feed-forum.xml">伝処</a>（雑誌の棚ごとのRSSは「棚ごと」の中に）</p>
+    <p>📡 RSS：<a href="feed.xml">ぜんぶ</a>｜<a href="feed-books.xml">新刊本</a>｜<a href="feed-arena.xml">Are.na</a>｜<a href="feed-letters.xml">便り</a>｜<a href="feed-sky.xml">空</a>｜<a href="feed-voice.xml">聲</a>｜<a href="feed-blog.xml">Blog</a>｜<a href="feed-monologue.xml">ひとりごと</a>｜<a href="feed-magazines.xml">雑誌</a>｜<a href="feed-papers.xml">紀要</a>｜<a href="feed-forum.xml">伝処</a>（雑誌の棚ごとのRSSは「棚ごと」の中に）</p>
     <p>新刊の棚にはAmazonアソシエイトリンクを含みます（PR）。Amazonのアソシエイトとして、一狄 啓（Kei Itteki）は適格販売により収入を得ています。</p>
   </footer>
 </div>
@@ -326,10 +328,11 @@
         // 画像がある場合は従来表示。読込失敗時も掲示カードに切り替える。
         return originalCard(x, kind).replace(`class="book ${kind}"`, `class="book ${kind} forum-card${x.image ? ' has-image' : ''}"`).replace('onerror="this.remove()"', `onerror="this.closest('a').classList.remove('has-image');this.remove()"`).replace('</a>', notice + '</a>');
       }
-      if (r.id !== 'blog' && r.id !== 'monologue') return originalCard(x, kind);
-      const memo = r.id === 'monologue';
-      const source = memo ? '店主のひとりごと' : (g.label || 'Blog');
-      const sourceClass = memo ? 'memo' : ['source-hatena', 'source-ameba', 'source-sizu'][groupIndex] || '';
+      if (r.id !== 'blog' && r.id !== 'monologue' && r.id !== 'sky') return originalCard(x, kind);
+      // 店主のひとりごと（monologue）と、Rooom の三部屋の知らせ（sky）は、どちらもメモの装丁
+      const memo = r.id === 'monologue' || r.id === 'sky';
+      const source = r.id === 'monologue' ? '店主のひとりごと' : r.id === 'sky' ? 'Rooom 🐜' : (g.label || 'Blog');
+      const sourceClass = r.id === 'sky' ? 'memo memo-sky' : memo ? 'memo' : ['source-hatena', 'source-ameba', 'source-sizu'][groupIndex] || '';
       return `<a class="book ${kind} text-cover ${sourceClass}${x.image ? ' has-image' : ''}" href="${esc(x.url)}"><span class="bc"><span class="ph"><span class="cover-source">${esc(source)}</span><span class="cover-title">${esc(x.title)}</span></span>${x.image ? `<img src="${esc(x.image)}" alt="" loading="lazy" onerror="this.closest('a').classList.remove('has-image');this.remove()">` : ''}</span><span class="bt">${esc(x.title)}</span>${x.text ? `<span class="bx">${esc(x.text)}</span>` : ''}${x.date ? `<span class="bd">${ymd(x.date)}</span>` : ''}</a>`;
     };
     return (data.rows || []).filter(r => (r.position || 'before') === pos).map(r => {
