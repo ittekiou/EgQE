@@ -1179,6 +1179,18 @@
       ]
     },
     {
+      "id": "sky",
+      "kind": "letter",
+      "name": "🦋 空｜Bluesky",
+      "note": "Rooom 🐜 の三つの部屋（a Pot・reTup・eCas）から、入荷と贈り物の知らせ。",
+      "feed": "https://bsky.app/profile/chelry.substack.com/rss",
+      "link": "https://bsky.app/profile/chelry.substack.com",
+      "linkLabel": "Bluesky ↗",
+      "keep": 12,
+      "excerpt": true,
+      "items": []
+    },
+    {
       "id": "voice",
       "kind": "audio",
       "name": "🎙 聲｜E-Try Cast",
