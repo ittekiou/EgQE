@@ -1137,7 +1137,7 @@
       "id": "letters",
       "kind": "letter",
       "name": "📮 便り｜EgSS",
-      "note": "Substack（Camp@Us・DyXis 🪺）と Medium のレター。",
+      "note": "Substack（Camp@Us・Rooom 🐜・DyXis 🪺）と Medium のレター。",
       "link": "https://substack.com/@kei77",
       "linkLabel": "購読する ↗",
       "groups": [
@@ -1146,7 +1146,15 @@
           "feeds": [
             "file:docs/rack/feeds/substack.xml"
           ],
-          "keep": 4,
+          "keep": 3,
+          "items": []
+        },
+        {
+          "label": "Rooom 🐜",
+          "feeds": [
+            "file:docs/rack/feeds/substack-rooom.xml"
+          ],
+          "keep": 3,
           "items": []
         },
         {
@@ -1154,7 +1162,7 @@
           "feeds": [
             "file:docs/rack/feeds/dyxis-substack.xml"
           ],
-          "keep": 4,
+          "keep": 3,
           "items": []
         },
         {
@@ -1165,7 +1173,7 @@
               "file:docs/rack/feeds/medium.xml"
             ]
           ],
-          "keep": 4,
+          "keep": 3,
           "items": []
         }
       ]
