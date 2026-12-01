@@ -49,11 +49,11 @@ _在庫切れの際は、取り寄せとなります。予めご容赦くださ�
 ---
 
 # **🏠 E-Zy Press**
-## 📚 [Book List](https://ezsy.super.site/e-zy-press/bbb/bbbl)↗︎  
+## 📚 [Book List](https://scented-spruce-382.notion.site/BBBL-3ffb4b686891804f95bef6a3684d1bf4)↗︎  
 #### Amazon 著者ページ [日本語 ↗](https://www.amazon.co.jp/stores/author/B0HHNH3JNP)｜[English ↗](https://www.amazon.co.jp/stores/Itekki-K.E/author/B0HHVQBD2V)  
 
 ![E‑ZyPress](./assets/E‑ZyPress1200.webp)  
-[🏠 E-Zy Press ── Books & Beyond](https://ezsy.super.site/e-zy-press)  
+[🏠 E-Zy Press ── Books & Beyond](https://camp-us.net/ezypress)  
 
 ---
 

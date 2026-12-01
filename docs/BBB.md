@@ -10,7 +10,7 @@ favicon: https://camp-us.net/assets/G-La.png
 # BOOK BODY Buddies
 
 ![BBBG](./assets/BBBG.webp)  
-## 📚 [Book List](https://ezsy.super.site/e-zy-press/bbb/bbbl)↗︎  
+## 📚 [Book List](https://scented-spruce-382.notion.site/BBBL-3ffb4b686891804f95bef6a3684d1bf4)↗︎  
 
 ![20261112.png](./assets/20261112.png)  
 2026/11/12 updated  
@@ -53,7 +53,7 @@ favicon: https://camp-us.net/assets/G-La.png
 # **🏠 E-Zy Press**
 
 ![E‑ZyPress](./assets/E‑ZyPress1200.webp)  
-[🏠 E-Zy Press ── Books & Beyond](https://ezsy.super.site/e-zy-press)  
+[🏠 E-Zy Press ── Books & Beyond](https://camp-us.net/ezypress)  
 
 ---
 

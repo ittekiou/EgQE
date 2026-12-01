@@ -48,7 +48,7 @@ _**ZURE Inter-Phase Publisher（支える）→ E-Zy Press（整える）→ E-Z
 
 ---
 
-[E-Zy Press](https://ezsy.super.site/e-zy-press)  
+[E-Zy Press](https://camp-us.net/ezypress)  
 [AImaizone](https://camp-us.net/AImyzone/index.html)  
 
 ---
