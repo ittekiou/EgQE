@@ -1188,7 +1188,7 @@
       "excerpt": true,
       "items": [],
       "links": [
-        { "label": "Bluesky", "url": "https://bsky.app/profile/chelry.substack.com" },
+        { "label": "Bluesky ↗", "url": "https://bsky.app/profile/chelry.substack.com" },
         { "label": "a Pot", "url": "https://rooom.listen.style/p/cafe" },
         { "label": "reTup", "url": "https://rooom.listen.style/p/re-tup" },
         { "label": "rooom 🐜", "url": "https://rooom.listen.style/u/campus" }
