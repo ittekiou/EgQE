@@ -18,7 +18,7 @@ description: SNS Next ≠ SNS. 所在地不明のSNSから、イマココのDyXi
 **SNS Next ≠ SNS.**
 
 # 🐜 DyXis への道案内
-### 🐣 [DyXis Guide｜EZsy](https://ezsy.super.site/dyxis)  
+### 🐣 [DyXis Guide｜EZsy](https://scented-spruce-382.notion.site/DyXis-Guide-421b4b68689180ed902ed83c39f374c5)  
 
 ---
 

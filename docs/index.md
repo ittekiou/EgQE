@@ -56,6 +56,7 @@ description: 書く。置く。つながる。乳化する。camp-us.net の論�
 
 ### 📪 Substack — EgSS🥚  [Posts](https://substack.com/@kei77)｜ [Camp@Us](https://campus6214.substack.com/)｜[DyXis](https://dyxis.substack.com/)↗︎  
       
+### Trace Stock｜Are.na Sunday Review 🐜 [Are.naとの遭遇](https://camp-us.net/CESE-PEC/Are.na_SundayReview)↗︎  
 
 ---
 # SyncHub — EgQE
