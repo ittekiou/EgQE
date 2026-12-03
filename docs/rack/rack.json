@@ -1207,7 +1207,7 @@
           "feeds": [
             "env:LISTEN_FEED"
           ],
-          "keep": 5,
+          "keep": 7,
           "items": []
         },
         {
@@ -1215,7 +1215,7 @@
           "feeds": [
             "https://stand.fm/rss/64350aa79afdfc28ca754fac"
           ],
-          "keep": 3,
+          "keep": 2,
           "items": []
         },
         {
@@ -1227,7 +1227,7 @@
               "file:docs/rack/feeds/youtube.xml"
             ]
           ],
-          "keep": 4,
+          "keep": 3,
           "items": []
         }
       ]
