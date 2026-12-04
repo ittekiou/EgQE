@@ -4,6 +4,8 @@ title: Echodemeia — Bamboo Grove｜エコデメイア藪書（そうしょ）�
 ---
 # Echodemeia — Bamboo Grove
 
+**藪書Echodemeia（エコデミア薮書）**
+
 エコデメイア藪書（そうしょ）
 
 2026.12.04｜開藪記念｜構想・語彙整理 v0.1
