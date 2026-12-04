@@ -247,3 +247,12 @@ AIの応答に現れた語彙と構文、それに対する違和感と再応答
 
 ![EBG1536x1024](../assets/EBG1536x1024.webp)  
 
+----
+
+Echodemeia  
+Bamboo Grove
+
+[https://camp-us.net/Echodemy.html](https://camp-us.net/Echodemy.html)  
+[アカデミズムとエコデミズム── 近代私的所有構文のゆらぎと学会制度](https://camp-us.net/Echodemy/academism-echodemism-Syntax.html)  
+[Inter-Phase University── 端末責任モデルによる大学構文の再定義](https://camp-us.net/Echodemy/Inter-Phase-University_A-Terminal-Responsibility.html)  
+
