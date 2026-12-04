@@ -130,6 +130,11 @@ _Still blogging? Try SyncHub!_
 - ☕️ Patreon: [Membership salon](https://www.patreon.com/c/campus6214/about)  
 - 📬 Reach us at: [contact.k.e.itekki@gmail.com](mailto:contact.k.e.itekki@gmail.com)  
 
+### ☎︎TCP-aiPhone 〈半熟版〉
+スマホの缶。光の糸。  
+![TCP-aiP](./assets/TCP-aiP.png)  
+🤙 [研究室の糸電話](https://camp-us.net/talk/)  
+
 ### EgQE / Ittekiou
 
 - X：[@ittekiou](https://x.com/ittekiou)
