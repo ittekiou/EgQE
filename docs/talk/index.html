@@ -87,6 +87,7 @@
   object-src 'none'">
 <title>ぽっと通話｜potalk</title>
 <!-- OGP（SNSでリンクを貼ったときのカード）。画像は絶対URL必須・部屋名はハッシュなので全部屋共通 -->
+<meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ぽっと通話〈実験版〉">
 <meta property="og:description" content="声だけで、ぽっとつながる。ブラウザですぐ話せる、気軽な音声通話。">
@@ -1713,7 +1714,7 @@
 <button id="lobbyTab" class="lobby-tab" type="button" aria-controls="lobbyBox" aria-expanded="false"><span class="lt-label">通話中の部屋</span><span class="lt-n" id="lobbyTabN"></span></button>
 
 <footer class="legal">
-  アクセス数だけ <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a> で測っています（Cookie なし）。
+  研究室の糸電話（tincan-phone）。もとは <a href="https://potalk.app/" target="_blank" rel="noopener">ぽっと通話</a>（MIT License）。アクセス測定はしていません。
 </footer>
 
 <!-- 公開されたお便りを大きく出す紙。**モーダルにしない**のが要点で、後ろの通話操作
@@ -9504,6 +9505,7 @@ let pttWatching = false
 const startPttWatch = async () => {
   if (pttWatching) return
   pttWatching = true
+  return   // tincan-phone：ぽちっと通話の部屋は一覧に出さない（ptt/ は置いていないため）
   try {
     const nt = await loadNostr()
     nostrPool ??= new nt.SimplePool()
