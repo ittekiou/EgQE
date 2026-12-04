@@ -74,3 +74,8 @@ X [@EZy_Press](https://x.com/EZy_Press)
 
 🛒 [ORDER → ご注文](https://scented-spruce-382.notion.site/ORDER-400b4b6868918067afb7ee516d8d1088)
 
+---
+
+planning notes:
+
+[Echodemeia — Bamboo Grove｜エコデメイア藪書（そうしょ）｜構想・語彙整理 v0.1](https://camp-us.net/E-Zypp/Echodemeia-Bamboo-Grove-v0.1.html)  
