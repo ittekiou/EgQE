@@ -1,7 +1,7 @@
 {
-  "name": "ぽっと通話",
-  "short_name": "ぽっと通話",
-  "description": "同じ部屋を開いた人どうし、声でつながります。",
+  "name": "TCP-aiPhone 〈半熟版〉",
+  "short_name": "TCP-aiPhone",
+  "description": "文字だと面倒なとき。声の糸電話。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

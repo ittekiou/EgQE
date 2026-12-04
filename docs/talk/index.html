@@ -85,12 +85,12 @@
   base-uri 'self';
   form-action 'none';
   object-src 'none'">
-<title>ぽっと通話｜potalk</title>
+<title>TCP-aiPhone｜研究室の糸電話</title>
 <!-- OGP（SNSでリンクを貼ったときのカード）。画像は絶対URL必須・部屋名はハッシュなので全部屋共通 -->
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ぽっと通話〈実験版〉">
-<meta property="og:description" content="声だけで、ぽっとつながる。ブラウザですぐ話せる、気軽な音声通話。">
+<meta property="og:title" content="☎︎TCP-aiPhone 〈半熟版〉">
+<meta property="og:description" content="文字だと面倒なとき。声の糸電話。パジャマでOK。声だけでつながる。">
 <meta property="og:url" content="https://camp-us.net/talk/">
 <meta property="og:image" content="https://camp-us.net/talk/images/ogp.png">
 <meta property="og:image:width" content="1200">
@@ -1385,10 +1385,10 @@
   <div class="head-row">
     <!-- 見出しの絵文字だけ、旧URL（ベータ路）では 🦞 に戻す。あちらの顔だったので。
          中身は JS が入れる（hostname 判定なので beta ブランチに差分を持たずに済む） -->
-    <h1><span><span id="brandMark">🫖</span> ぽっと通話</span><span>〈実験版〉</span></h1>
+    <h1><span><span id="brandMark">☎︎</span>TCP-aiPhone</span><span> 〈半熟版〉</span></h1>
     <button id="help" class="help-btn" type="button" aria-haspopup="dialog">これはなに？</button>
   </div>
-  <p class="sub">同じ部屋を開いた人どうし、声でつながります。</p>
+  <p class="sub">文字だと面倒なとき。声の糸電話。<br>パジャマでOK。声だけでつながる。</p>
 
   <div id="setupFields" class="collapsible"><div>
   <details id="profileBox" class="profile">
@@ -1698,7 +1698,7 @@
 
 <aside class="lobby" id="lobbyBox">
   <div class="lobby-head">
-    <h2>☎️ 通話中の部屋</h2>
+    <h2>☎️ 通話中</h2>
     <button id="lobbyRefresh" class="retry-btn" type="button">🔄 更新</button>
     <button id="lobbyClose" class="lobby-close" type="button" aria-label="部屋の一覧を閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
@@ -1714,7 +1714,7 @@
 <button id="lobbyTab" class="lobby-tab" type="button" aria-controls="lobbyBox" aria-expanded="false"><span class="lt-label">通話中の部屋</span><span class="lt-n" id="lobbyTabN"></span></button>
 
 <footer class="legal">
-  研究室の糸電話（tincan-phone）。もとは <a href="https://potalk.app/" target="_blank" rel="noopener">ぽっと通話</a>（MIT License）。アクセス測定はしていません。
+  研究室の糸電話。スマホの缶🥫光の糸🧵。ティン缶フォン（tincan-phone）。もとは <a href="https://potalk.app/start/" target="_blank" rel="noopener">🫖ぽっと通話</a>（qramo / MIT License）。
 </footer>
 
 <!-- 公開されたお便りを大きく出す紙。**モーダルにしない**のが要点で、後ろの通話操作
@@ -2396,7 +2396,7 @@ $('ver').textContent = APP_VERSION + (/[?&]loudtest=1(&|$)/.test(location.search
 // 「差し替えたつもりが古いままだった」を実際に踏んでいる。
 // **hostname から自動で決めるので、beta ブランチ側に差分を持たなくてよい**
 // （差分にすると main を取り込むたびに衝突する。持たせる差分は CNAME と Analytics トークンだけ）。
-if (location.hostname !== 'potalk.app') {
+if (false) {   // tincan-phone：β表示・🦞・「安定版へ」は出さない
   $('chan').textContent = ' β'
   $('brandMark').textContent = '🦞'   // 旧URLの顔（tools/banner.html にも同じ 🦞 が残っている）
   // 安定版への導線。**旧URLは「新機能を先に試す場」なので、初めて来た人には本番の場所を示す**
@@ -2446,7 +2446,7 @@ const openHelp = () => {
 }
 // ESC・✕・閉じる・背景クリックのどれで閉じても解除されるよう close イベントで戻す
 helpDialog.addEventListener('close', () => lockScroll(false))
-$('help').onclick = openHelp
+$('help').onclick = () => window.open('https://potalk.app/start/', '_blank', 'noopener')   // tincan-phone：本家の「はじめに」へ
 $('helpClose').onclick = () => helpDialog.close()
 $('helpX').onclick = () => helpDialog.close()   // 右上の❌（本文が長いと下の「閉じる」が見えないため）
 helpDialog.addEventListener('click', e => { if (e.target === helpDialog) helpDialog.close() })  // 背景クリックで閉じる
@@ -2492,7 +2492,7 @@ const liveSaved = (() => {
 // しかも本人はページが再読込されたことを知らないので「なぜ今？」になる。
 const HELP_HIDE_KEY = 'pot-call-hide-help'
 helpDialog.addEventListener('close', () => lsSet(HELP_HIDE_KEY, '1'))
-if (!rejoin && !liveSaved && window.__potImport == null && lsGet(HELP_HIDE_KEY) !== '1') openHelp()   // 引っ越しのカードと重ねない
+if (false) openHelp()   // tincan-phone：初回の自動表示はしない   // 引っ越しのカードと重ねない
 
 // 招待リンクの QR コード（カードの裏・drawBack）。ライブラリは必要時だけ vendor/ から
 // 読み込み、生成はクライアント側＝リンクを外部に送らない。
