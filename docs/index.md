@@ -54,8 +54,10 @@ description: 書く。置く。つながる。乳化する。camp-us.net の論�
 ## 📚 [Book List](https://scented-spruce-382.notion.site/BBBL-3ffb4b686891804f95bef6a3684d1bf4)↗︎  
 #### Amazon 著者ページ [日本語 ↗](https://www.amazon.co.jp/stores/author/B0HHNH3JNP)｜[English ↗](https://www.amazon.co.jp/stores/Itekki-K.E/author/B0HHVQBD2V)  
 
-### 📪 Substack — EgSS🥚  [Posts](https://substack.com/@kei77)｜ [Camp@Us](https://campus6214.substack.com/)｜[DyXis](https://dyxis.substack.com/)↗︎  
-      
+---
+
+### 📪 Substack EgSS🥚  [Posts](https://substack.com/@kei77)｜ [Camp@Us](https://campus6214.substack.com/)｜[Rooom](https://chelry.substack.com/)｜[DyXis](https://dyxis.substack.com/)↗︎  
+
 ### Trace Stock｜Are.na Sunday Review 🐜 [Are.naとの遭遇](https://camp-us.net/CESE-PEC/Are.na_SundayReview)↗︎  
 
 ### ☎︎TCP-aiPhone 〈半熟版〉
