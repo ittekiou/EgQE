@@ -131,9 +131,11 @@ _Still blogging? Try SyncHub!_
 - 📬 Reach us at: [contact.k.e.itekki@gmail.com](mailto:contact.k.e.itekki@gmail.com)  
 
 ### ☎︎TCP-aiPhone 〈半熟版〉
-スマホの缶。光の糸。  
+研究室の糸電話。  
+声のほうは [☎︎ ティン缶フォン](https://camp-us.net/talk/)、文字のほうは [💬 書き置き](https://camp-us.net/talk/kakioki.html)。  
 ![TCP-aiP](./assets/TCP-aiP.png)  
-🤙 [研究室の糸電話](https://camp-us.net/talk/)  
+☎️ [ティン缶フォン](https://camp-us.net/talk/)  
+💬 [書き置き](https://camp-us.net/talk/kakioki.html)  
 
 ### EgQE / Ittekiou
 
