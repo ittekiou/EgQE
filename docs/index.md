@@ -58,6 +58,8 @@ description: 書く。置く。つながる。乳化する。camp-us.net の論�
       
 ### Trace Stock｜Are.na Sunday Review 🐜 [Are.naとの遭遇](https://camp-us.net/CESE-PEC/Are.na_SundayReview)↗︎  
 
+🤙 研究室の糸電話。 💬 [書き置き](https://camp-us.net/talk/kakioki.html) ☎️ [ティン缶フォン](https://camp-us.net/talk/)   
+
 ---
 # SyncHub — EgQE
 _── Welcome to the syntactic field of ZURE._  
@@ -134,8 +136,6 @@ _Still blogging? Try SyncHub!_
 研究室の糸電話。  
 声のほうは [☎︎ ティン缶フォン](https://camp-us.net/talk/)、文字のほうは [💬 書き置き](https://camp-us.net/talk/kakioki.html)。  
 ![TCP-aiP](./assets/TCP-aiP.png)  
-☎️ [ティン缶フォン](https://camp-us.net/talk/)  
-💬 [書き置き](https://camp-us.net/talk/kakioki.html)  
 
 ### EgQE / Ittekiou
 
