@@ -58,7 +58,9 @@ description: 書く。置く。つながる。乳化する。camp-us.net の論�
       
 ### Trace Stock｜Are.na Sunday Review 🐜 [Are.naとの遭遇](https://camp-us.net/CESE-PEC/Are.na_SundayReview)↗︎  
 
-🤙 研究室の糸電話。 💬 [書き置き](https://camp-us.net/talk/kakioki.html)  ☎️ [ティン缶フォン](https://camp-us.net/talk/)   
+### ☎︎TCP-aiPhone 〈半熟版〉
+研究室の糸電話。  ![TCP-aiP](./assets/TCP-aiP.png)  
+声のほうは [☎︎ ティン缶フォン](https://camp-us.net/talk/)、文字のほうは [💬 書き置き](https://camp-us.net/talk/kakioki.html)。  
 
 ---
 # SyncHub — EgQE
@@ -132,10 +134,7 @@ _Still blogging? Try SyncHub!_
 - ☕️ Patreon: [Membership salon](https://www.patreon.com/c/campus6214/about)  
 - 📬 Reach us at: [contact.k.e.itekki@gmail.com](mailto:contact.k.e.itekki@gmail.com)  
 
-### ☎︎TCP-aiPhone 〈半熟版〉
-研究室の糸電話。  
-声のほうは [☎︎ ティン缶フォン](https://camp-us.net/talk/)、文字のほうは [💬 書き置き](https://camp-us.net/talk/kakioki.html)。  
-![TCP-aiP](./assets/TCP-aiP.png)  
+🤙 研究室の糸電話。 💬 [書き置き](https://camp-us.net/talk/kakioki.html)  ☎️ [ティン缶フォン](https://camp-us.net/talk/)   
 
 ### EgQE / Ittekiou
 
