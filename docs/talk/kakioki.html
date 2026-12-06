@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>💬 書き置き｜研究室の糸電話</title>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<style>
+body{font-family:system-ui,-apple-system,"Hiragino Sans",sans-serif;margin:0;background:#faf8f3;color:#222;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:24px;margin:8px 0 4px}
+.lead{color:#555;margin:0 0 20px}
+label{display:block;font-size:14px;color:#555;margin-top:12px}
+input,textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border:1px solid #ccc;border-radius:8px;background:#fff}
+textarea{min-height:140px}
+button{font:inherit;padding:8px 20px;margin-top:12px;border:0;border-radius:8px;background:#2b2b2b;color:#fff;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.ts{margin-top:12px}
+.note{font-size:13px;color:#666}
+.box{background:#fff;border:1px solid #ddd;border-radius:10px;padding:14px;margin:16px 0}
+.link{word-break:break-all;font-size:14px;background:#f1ecdf;padding:8px;border-radius:6px}
+#msgs{display:flex;flex-direction:column;margin:16px 0}
+.msg{max-width:85%;padding:8px 12px;border-radius:10px;margin:6px 0;white-space:pre-wrap;word-break:break-word}
+.guest{background:#fff;border:1px solid #ddd;align-self:flex-end}
+.owner{background:#e7f0e3;align-self:flex-start}
+.who{font-size:11px;color:#888}
+.err{color:#c0392b}
+footer{margin-top:40px;font-size:13px;color:#777}
+a{color:#2b5d8a}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="note"><a href="./">☎︎ TCP-aiPhone〈半熟版〉</a> の隣</p>
+  <h1>💬 書き置き</h1>
+  <p class="lead">研究室の郵便受け。ここに書いたことは、爺にだけ届きます。<br>返事は、あなた専用の糸電話リンクに届きます。</p>
+
+  <!-- 新しく書く -->
+  <section id="new" hidden>
+    <label for="name">お名前（なくても大丈夫）</label>
+    <input id="name" maxlength="40" autocomplete="nickname">
+    <label for="body">書き置き</label>
+    <textarea id="body" maxlength="2000" placeholder="用件、通話の相談（何時ごろならOK、など）、ひとこと感想でも。"></textarea>
+    <div class="ts" id="ts-new"></div>
+    <button id="send-new">そっと置いていく</button>
+    <p class="note">公開はされません。メールアドレスもいりません。</p>
+    <div id="mine"></div>
+  </section>
+
+  <!-- 糸電話（スレッド） -->
+  <section id="thread" hidden>
+    <div class="box">
+      <div class="note">あなたの糸電話リンク（これをなくすと戻れません。ブックマークしておいてください）</div>
+      <div class="link" id="mylink"></div>
+    </div>
+    <div id="msgs"></div>
+    <button id="reload" type="button">返事を見る</button>
+    <label for="body2">続きを書く</label>
+    <textarea id="body2" maxlength="2000"></textarea>
+    <div class="ts" id="ts-thread"></div>
+    <button id="send-thread">置いていく</button>
+    <p class="note"><a href="kakioki.html">新しい書き置きを始める</a></p>
+  </section>
+
+  <p class="err" id="err"></p>
+
+  <footer>研究室の糸電話。文字のほう。声のほうは <a href="./">☎︎ ティン缶フォン</a>。</footer>
+</div>
+
+<script>
+const API = "https://kakioki.ittekiou.workers.dev";
+const SITEKEY = "0x4AAAAAAGilG0ee2UNHPmYs";
+const $ = (id) => document.getElementById(id);
+const fmt = (t) => new Date(t).toLocaleString("ja-JP", { timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
+let widget = null, token = "";
+
+function store() { try { return JSON.parse(localStorage.getItem("kakioki_mine") || "[]"); } catch (e) { return []; } }
+function remember(id) {
+  try { const a = store().filter((x) => x !== id); a.unshift(id); localStorage.setItem("kakioki_mine", JSON.stringify(a.slice(0, 10))); } catch (e) {}
+}
+function threadId() { const m = location.hash.match(/t=([A-Za-z0-9_-]+)/); return m ? m[1] : ""; }
+
+function mountTurnstile(el) {
+  token = "";
+  const go = () => {
+    if (!window.turnstile) return setTimeout(go, 200);
+    if (widget !== null) { try { turnstile.remove(widget); } catch (e) {} }
+    widget = turnstile.render(el, { sitekey: SITEKEY, callback: (t) => { token = t; }, "expired-callback": () => { token = ""; } });
+  };
+  go();
+}
+
+async function send(body, id, name) {
+  $("err").textContent = "";
+  if (!body.trim()) { $("err").textContent = "何か書いてね。"; return null; }
+  if (!token) { $("err").textContent = "確認（チェック）が終わるまで少し待ってね。"; return null; }
+  const r = await fetch(API + "/api/send", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ body, name, threadId: id || undefined, turnstileToken: token }),
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) { $("err").textContent = "うまく届きませんでした（" + (d.error || r.status) + "）。もう一度どうぞ。"; return null; }
+  return d.threadId;
+}
+
+async function showThread(id) {
+  $("new").hidden = true; $("thread").hidden = false;
+  $("mylink").textContent = location.origin + location.pathname + "#t=" + id;
+  remember(id);
+  const r = await fetch(API + "/api/thread?id=" + encodeURIComponent(id));
+  const d = await r.json().catch(() => ({}));
+  const M = $("msgs"); M.innerHTML = "";
+  if (!r.ok) { $("err").textContent = "この糸電話は見つかりませんでした。"; return; }
+  d.messages.forEach((m) => {
+    const b = document.createElement("div"); b.className = "msg " + m.sender;
+    const w = document.createElement("div"); w.className = "who";
+    w.textContent = (m.sender === "owner" ? "爺" : (d.name || "あなた")) + "　" + fmt(m.created_at);
+    const t = document.createElement("div"); t.textContent = m.body;
+    b.append(w, t); M.append(b);
+  });
+  mountTurnstile($("ts-thread"));
+}
+
+function showNew() {
+  $("thread").hidden = true; $("new").hidden = false;
+  const mine = store();
+  if (mine.length) {
+    const p = document.createElement("p"); p.className = "note"; p.textContent = "この端末で始めた糸電話：";
+    mine.forEach((id, i) => {
+      const a = document.createElement("a"); a.href = "#t=" + id; a.textContent = " [" + (i + 1) + "]"; p.append(a);
+    });
+    $("mine").replaceChildren(p);
+  }
+  mountTurnstile($("ts-new"));
+}
+
+$("send-new").onclick = async () => {
+  $("send-new").disabled = true;
+  const id = await send($("body").value, "", $("name").value);
+  $("send-new").disabled = false;
+  if (id) { $("body").value = ""; location.hash = "t=" + id; }
+  else mountTurnstile($("ts-new"));
+};
+$("send-thread").onclick = async () => {
+  $("send-thread").disabled = true;
+  const id = await send($("body2").value, threadId(), "");
+  $("send-thread").disabled = false;
+  if (id) { $("body2").value = ""; showThread(id); }
+  else mountTurnstile($("ts-thread"));
+};
+$("reload").onclick = () => showThread(threadId());
+window.onhashchange = () => { const id = threadId(); id ? showThread(id) : showNew(); };
+(threadId() ? showThread(threadId()) : showNew());
+</script>
+</body>
+</html>
