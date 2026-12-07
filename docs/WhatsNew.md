@@ -27,7 +27,10 @@ From Noise to Notation. From Dialogue to Discovery.
 
 ---
 
-
+###### 2026/12/07  
+[ASR-2026-12-06｜Trace Stock｜Are.na Sunday Review](https://camp-us.net/CESE-PEC/ASR-2026-12-06.html)  
+###### 2026/11/30  
+[ASR-2026-11-29｜Trace Stock｜Are.na Sunday Review](https://camp-us.net/CESE-PEC/ASR-2026-11-29.html)  
 ###### 2026/11/28  
 [LLR-00｜リンクとリングの政治経済学／考古学｜研究構想 v0.1](https://camp-us.net/LRR/LRR-00_Links-Rings-Rhizomes_v0.1.html)  
 [LRR-AR-01｜関係を記述するということ ── XFNとFOAFの初期発掘 v0.1](https://camp-us.net/LRR/LRR-AR-01_XFN-FOAF_v0.1.html)  

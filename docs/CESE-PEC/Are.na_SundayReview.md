@@ -10,7 +10,7 @@ title: ARENA-TRACE — Are.naとの遭遇
 [ASR-2026-11-15｜Trace Stock](https://camp-us.net/CESE-PEC/ASR-2026-11-15.html)  
 [ASR-2026-11-22｜Trace Stock](https://camp-us.net/CESE-PEC/ASR-2026-11-22.html)  
 [ASR-2026-11-29｜Trace Stock](https://camp-us.net/CESE-PEC/ASR-2026-11-29.html)  
-
+[ASR-2026-12-06｜Trace Stock](https://camp-us.net/CESE-PEC/ASR-2026-12-06.html)
 
 
 🐜 [Are.na](https://www.are.na/)でつながる👉 [CESE PEC｜The Rhizome Pit 🌱](https://www.are.na/cese-pec-the-rhizome-pit-a7jqy-i3aee)  
