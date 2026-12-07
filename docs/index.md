@@ -58,9 +58,11 @@ description: 書く。置く。つながる。乳化する。camp-us.net の論�
 
 ### 📪 Substack EgSS🥚  [Posts](https://substack.com/@kei77)｜ [Camp@Us](https://campus6214.substack.com/)｜[Rooom](https://chelry.substack.com/)｜[DyXis](https://dyxis.substack.com/)↗︎  
 
-### Trace Stock｜Are.na Sunday Review 🐜 [Are.naとの遭遇](https://camp-us.net/CESE-PEC/Are.na_SundayReview)↗︎  
+### 📰 Trace Stock｜Are.na Sunday Review 🐜 [Are.naとの遭遇](https://camp-us.net/CESE-PEC/Are.na_SundayReview)↗︎  
 
-### ☎︎TCP-aiPhone 〈半熟版〉
+### 📚 LiRax｜新着  [SCREP -処-｜新刊のある古書店](https://camp-us.net/rack/)  
+
+### ☎︎ TCP-aiPhone 〈半熟版〉
 研究室の糸電話。  ![TCP-aiP](./assets/TCP-aiP.png)  
 声のほうは [☎︎ ティン缶フォン](https://camp-us.net/talk/)、文字のほうは [💬 書き置き](https://camp-us.net/talk/kakioki.html)。  
 
