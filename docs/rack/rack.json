@@ -1518,6 +1518,13 @@
           ]
         },
         {
+          "label": "はてな｜MISTUBO 蜜房",
+          "feed": "https://jimt.hatenablog.jp/feed",
+          "keep": 3,
+          "excerpt": true,
+          "items": []
+        },
+        {
           "label": "アメブロ｜気ままにスローライフ",
           "feed": "https://rssblog.ameba.jp/jimt/rss20.xml",
           "keep": 3,
