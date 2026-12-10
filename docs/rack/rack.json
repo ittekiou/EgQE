@@ -1182,16 +1182,14 @@
       "id": "sky",
       "kind": "letter",
       "name": "🦋 空｜Bluesky",
-      "note": "Rooom 🐜 の三つの部屋（a Pot・reTup・eCas）から、入荷と贈り物の知らせ。",
+      "note": "Rooom 🐜 の六つの部屋（a Pot/reTup/eCas｜leg/pal/noa）から、入荷と贈り物の知らせ。",
       "feed": "https://bsky.app/profile/chelry.substack.com/rss",
       "keep": 12,
       "excerpt": true,
       "items": [],
       "links": [
         { "label": "Bluesky ↗", "url": "https://bsky.app/profile/chelry.substack.com" },
-        { "label": "a Pot", "url": "https://rooom.listen.style/p/cafe" },
-        { "label": "reTup", "url": "https://rooom.listen.style/p/re-tup" },
-        { "label": "rooom 🐜", "url": "https://rooom.listen.style/u/campus" }
+        { "label": "rooom 🐜", "url": "https://listen.style/pl/273" }
       ]
     },
     {
