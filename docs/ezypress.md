@@ -42,7 +42,7 @@ Colloquial / Colloquy / Collaborative / Colleague / College / Collective / Collo
 
 🛒 [ORDER → ご注文](https://scented-spruce-382.notion.site/ORDER-400b4b6868918067afb7ee516d8d1088)
 
-🗑️ [Stacks](https://scented-spruce-382.notion.site/Stacks-3ffb4b686891806293f4dac4205f5f03)
+🏘️ [Digital KOSHOTEN -処-](https://camp-us.net/E-Zypp.html) @[Seesaw Books](https://seesawbooks.com/)[札幌市北区北18条西4](https://maps.app.goo.gl/16WaNqhyGiNpvRYW8)  
 
 ---
 
@@ -70,9 +70,7 @@ X [@EZy_Press](https://x.com/EZy_Press)
 
 ---
 
-📚BOOKS →[BBB](https://scented-spruce-382.notion.site/BBB-3ecb4b686891807fb6c9f3c606597457)  
-
-🛒 [ORDER → ご注文](https://scented-spruce-382.notion.site/ORDER-400b4b6868918067afb7ee516d8d1088)
+🗑️ [Stacks](https://scented-spruce-382.notion.site/Stacks-3ffb4b686891806293f4dac4205f5f03)
 
 ---
 
