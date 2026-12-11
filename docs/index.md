@@ -54,7 +54,7 @@ description: 書く。置く。つながる。乳化する。camp-us.net の論�
 ## 📚 [Book List](https://scented-spruce-382.notion.site/BBBL-3ffb4b686891804f95bef6a3684d1bf4)↗︎  
 #### Amazon 著者ページ [日本語 ↗](https://www.amazon.co.jp/stores/author/B0HHNH3JNP)｜[English ↗](https://www.amazon.co.jp/stores/Itekki-K.E/author/B0HHVQBD2V)  
 
-🏘️ [Digital KOSHOTEN -処-](https://camp-us.net/E-Zypp/html) @[Seesaw Books](https://seesawbooks.com/)[札幌市北区北18条西4](https://maps.app.goo.gl/16WaNqhyGiNpvRYW8)  
+🏘️ [Digital KOSHOTEN -処-](https://camp-us.net/E-Zypp.html) @[Seesaw Books](https://seesawbooks.com/)[札幌市北区北18条西4](https://maps.app.goo.gl/16WaNqhyGiNpvRYW8)  
 
 ---
 
