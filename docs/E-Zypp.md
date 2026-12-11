@@ -37,6 +37,8 @@ favicon: https://camp-us.net/assets/G-La.png
 **17**｜Earth in a Pot: 鉢植えの地球: Was It Ever Solo?: ひとり──だけど一人じゃない。　¥1000  ~~¥1320~~  
 **18**｜Not One Next.: Rhizomatic Solo Sugar 並ばないアリたち ひとり──だけど一匹じゃない。　¥1000  ~~¥1320~~  
 **19**｜The Red Oni and the Blue Oni 赤鬼と青鬼のDyXis: Different Nests, Different Days. それぞれの巣。それぞれの今日。　¥1000  ~~¥1320~~  
+**20**｜The Little Bee That Couldn't Fly: Antventure! ── 飛べない蜂の子　¥1000  ~~¥1320~~  
+
 
 _在庫切れの際は、取り寄せとなります。予めご容赦ください。_  
 💬 [BBB’s BBS](https://ez.discourse.group/) / 📨 [お問い合わせフォーム](https://docs.google.com/forms/d/e/1FAIpQLSe8-BPMhRiwPJoP22pPbPQqz4kmeJi3VM9ircLqAxQk1ev1_w/viewform)  
@@ -46,14 +48,6 @@ _在庫切れの際は、取り寄せとなります。予めご容赦くださ�
 #### ── 爺ぃとAIたちと北海道犬がいる ひとり出版処。
 🚗💨 [札白菊 62-14](https://camp-us.net/BBB.html)  
 
-# 📚 **SCREP -処-。**  
-### 新刊のある古書店。
-
-**_Huc nova veniunt, hic lege._**  
-![LiRax_800](./assets/LiRax_800.webp)  
-
-### 📚 [LiRax｜新着情報](https://camp-us.net/rack/)  
-
 ---
 
 # **🏠 E-Zy Press**
@@ -62,6 +56,16 @@ _在庫切れの際は、取り寄せとなります。予めご容赦くださ�
 
 ![E‑ZyPress](./assets/E‑ZyPress1200.webp)  
 [🏠 E-Zy Press ── Books & Beyond](https://camp-us.net/ezypress)  
+
+---
+
+# 📚 **SCREP -処-。**  
+### 新刊のある古書店。
+
+**_Huc nova veniunt, hic lege._**  
+![LiRax_800](./assets/LiRax_800.webp)  
+
+### 📚 [LiRax｜新着情報](https://camp-us.net/rack/)  
 
 ---
 
