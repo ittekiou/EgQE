@@ -46,6 +46,14 @@ _在庫切れの際は、取り寄せとなります。予めご容赦くださ�
 #### ── 爺ぃとAIたちと北海道犬がいる ひとり出版処。
 🚗💨 [札白菊 62-14](https://camp-us.net/BBB.html)  
 
+# 📚 **SCREP -処-。**  
+### 新刊のある古書店。
+
+**_Huc nova veniunt, hic lege._**  
+![LiRax_800](./assets/LiRax_800.webp)  
+
+### 📚 [LiRax｜新着情報](https://camp-us.net/rack/)  
+
 ---
 
 # **🏠 E-Zy Press**
@@ -60,14 +68,6 @@ _在庫切れの際は、取り寄せとなります。予めご容赦くださ�
 ### 💬 BBB’s BBS [昔ながらの掲示板｜Discourse](https://ez.discourse.group/)
 
 ![サイト情報 - BOOK BODY Buddies｜BBB @E-Zy](https://assets.super.so/e07cd1a6-3874-4bbe-8b28-699be1e9e60c/images/94a4a955-6033-4455-ad79-442a3916a280/2b9c9999f531a550d64797d5eaf96e0b2b129410.png?width=1600)
-
-# 📚 **SCREP -処-。**  
-### 新刊のある古書店。
-
-**_Huc nova veniunt, hic lege._**  
-![LiRax_800](./assets/LiRax_800.webp)  
-
-### 📚 [LiRax｜新着情報](https://camp-us.net/rack/)  
 
 ---
 
