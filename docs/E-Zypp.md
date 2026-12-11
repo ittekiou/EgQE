@@ -39,6 +39,7 @@ favicon: https://camp-us.net/assets/G-La.png
 **19**｜The Red Oni and the Blue Oni 赤鬼と青鬼のDyXis: Different Nests, Different Days. それぞれの巣。それぞれの今日。　¥1000  ~~¥1320~~  
 **20**｜The Little Bee That Couldn't Fly: Antventure! ── 飛べない蜂の子　¥1000  ~~¥1320~~  
 
+@[Seesaw Books](https://seesawbooks.com/)  
 
 _在庫切れの際は、取り寄せとなります。予めご容赦ください。_  
 💬 [BBB’s BBS](https://ez.discourse.group/) / 📨 [お問い合わせフォーム](https://docs.google.com/forms/d/e/1FAIpQLSe8-BPMhRiwPJoP22pPbPQqz4kmeJi3VM9ircLqAxQk1ev1_w/viewform)  
