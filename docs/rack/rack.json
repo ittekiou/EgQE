@@ -1221,7 +1221,7 @@
           "feeds": [
             [
               "https://www.youtube.com/feeds/videos.xml?channel_id=UCvePxKHHum_KbF2MGdga7BA",
-              "https://www.youtube.com/feeds/videos.xml?playlist_id=UUvePxKHHum_KbF2MGdga7BA",
+              "https://yt-feed.ittekiou.workers.dev/?channel_id=UCvePxKHHum_KbF2MGdga7BA",
               "file:docs/rack/feeds/youtube.xml"
             ]
           ],
