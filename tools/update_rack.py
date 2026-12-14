@@ -275,7 +275,8 @@ def previous_group(url, rid, label=None):
 
 def fill_group(grp, rid, sort=True):
     """feed が一本なら "feed"、いくつも混ぜるなら "feeds": [...]。
-    一本でも取れたら items を入れ替え、全部だめなら前の中身のまま。"""
+    一本でも取れたら items を入れ替え、全部だめなら前の中身のまま。
+    手元の中身が空なら、前回公開した rack.json（camp-us.net/rack/rack.json）から借りる。"""
     # feeds の一つが ["A", "B"] のような並びなら、A がだめなときだけ B を試す（予備の住所）
     feeds = grp.get("feeds") or [grp.get("feed")]
     feeds = [f for f in feeds if f]
@@ -328,6 +329,18 @@ def fill_group(grp, rid, sort=True):
         if grp.get("image") is False:           # 表紙を拾わない組（Discourse は絵文字やアイコンが拾われるため）
             for x in grp["items"]:
                 x["image"] = ""
+    elif not grp.get("items"):
+        # 全部だめで、手元の台帳も空なら、前回公開した rack.json から同じ組の中身を借りてくる
+        # （Actions は rack.json をリポジトリに書き戻さないので、手元の items はいつも空のまま）
+        prev_url = grp.get("accumulate") or PAGE + "rack.json"
+        prev = previous_group(prev_url, rid, grp.get("label") if grp.get("feeds") or grp.get("label") else None)
+        if prev.get("items"):
+            grp["items"] = prev["items"][:grp.get("keep", ROW_KEEP)]
+            if prev.get("channels"):
+                grp["channels"] = prev["channels"]
+            print(f"keep row {rid}: 前回の {len(grp['items'])} items をそのまま")
+        else:
+            print(f"keep row {rid}: 前回の中身も見つからず", file=sys.stderr)
 
 
 FEED_KEEP = 20    # 一本のRSSに載せる数（リーダー側は前の分を覚えているので、少なめでよい）
