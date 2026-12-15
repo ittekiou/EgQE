@@ -331,7 +331,7 @@
       if (r.id !== 'blog' && r.id !== 'monologue' && r.id !== 'sky') return originalCard(x, kind);
       // 店主のひとりごと（monologue）と、Rooom の三部屋の知らせ（sky）は、どちらもメモの装丁
       const memo = r.id === 'monologue' || r.id === 'sky';
-      const source = r.id === 'monologue' ? '店主のひとりごと' : r.id === 'sky' ? 'Rooom 🐜' : (g.label || 'Blog');
+      const source = r.id === 'monologue' ? '店主のひとりごと' : r.id === 'sky' ? (x.who || 'Rooom 🐜') : (g.label || 'Blog');
       const sourceClass = r.id === 'sky' ? 'memo memo-sky' : memo ? 'memo' : ['source-hatena', 'source-ameba', 'source-sizu'][groupIndex] || '';
       return `<a class="book ${kind} text-cover ${sourceClass}${x.image ? ' has-image' : ''}" href="${esc(x.url)}"><span class="bc"><span class="ph"><span class="cover-source">${esc(source)}</span><span class="cover-title">${esc(x.title)}</span></span>${x.image ? `<img src="${esc(x.image)}" alt="" loading="lazy" onerror="this.closest('a').classList.remove('has-image');this.remove()">` : ''}</span><span class="bt">${esc(x.title)}</span>${x.text ? `<span class="bx">${esc(x.text)}</span>` : ''}${x.date ? `<span class="bd">${ymd(x.date)}</span>` : ''}</a>`;
     };
