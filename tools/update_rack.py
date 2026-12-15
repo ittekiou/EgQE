@@ -201,6 +201,10 @@ def read_row(feed_url, sort=True):
             su = src.get("url", "") if src is not None else ""
             # Are.na の <source> は Amazon の商品ページ。Discourse の <source> は RSS 自身なので使わない
             own = (it.findtext("link") or "").strip()
+            desc = it.findtext("description") or ""
+            if bluesky:
+                # Bluesky公式RSSは、リンクカードのURLを本文の末尾に足して配る。棚では見せない
+                desc = re.sub(r"\s*https?://\S+", "", desc)
             if su and not re.search(r"\.(rss|xml)(\?|$)", su) and su != feed_url:
                 link = su
             else:
@@ -209,11 +213,11 @@ def read_row(feed_url, sort=True):
                 "block": own,                     # Are.na ならブロックのページ（重なりの照合と、Are.na へ飛ばす段のため）
                 # Bluesky公式RSSにはtitleがない。本文から表示・再配信用の見出しを補う。
                 "title": ((it.findtext("title") or "").strip()
-                          or (excerpt(it.findtext("description")) if bluesky else "")),
+                          or (excerpt(desc) if bluesky else "")),
                 "url": link,
                 "image": item_image(it, ch_img),
                 "who": (it.findtext(f"{DC}creator") or "").strip(),
-                "text": excerpt(it.findtext("description")),
+                "text": excerpt(desc),
                 "date": any_date(it.findtext("pubDate")),
             })
     out = [x for x in out if x["title"]]
