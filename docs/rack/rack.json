@@ -1183,9 +1183,9 @@
       "kind": "letter",
       "name": "🦋 空と蟻 🐜｜Antverse Bluesky",
       "note": "Rooom 🐜 の六つの部屋（a Pot/reTup/eCas｜leg/pal/noa）と六文銭🏮から、贈り物のお知らせ。竹林の地下茎から、Antverse 🐜 が痕跡を青空へ。",
-      "feeds": [
-        "https://bsky.app/profile/chelry.substack.com/rss",
-        "https://bsky.app/profile/antverse.camp-us.net/rss"
+     "feeds": [
+        {"url": "https://bsky.app/profile/chelry.substack.com/rss", "who": "Rooom 🦋"},
+        {"url": "https://bsky.app/profile/antverse.camp-us.net/rss", "who": "Antverse 🐜"}
       ],
       "keep": 12,
       "excerpt": true,
