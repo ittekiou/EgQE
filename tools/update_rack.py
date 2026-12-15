@@ -284,11 +284,20 @@ def fill_group(grp, rid, sort=True):
         return
     got, ok = [], 0
     for f in feeds:
+        # feeds の一つを {"url": "...", "who": "名札"} と書けば、その一本から来たカードに名札を付ける
+        # （一列に混ぜたまま、どの巣から来たかを見せるため）
+        who = None
+        if isinstance(f, dict):
+            who = f.get("who")
+            f = f.get("url") or f.get("feed") or ""
         for url in [feed_url_of({"feed": x}) for x in (f if isinstance(f, list) else [f])]:
             if not url:
                 continue
             try:
                 items = read_row(url, sort)
+                if who:
+                    for x in items:
+                        x["who"] = who
                 got += items
                 ok += 1
                 print(f"ok row {rid}: {url[:60]} ({len(items)} items)")
