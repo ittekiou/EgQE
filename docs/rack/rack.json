@@ -1181,14 +1181,18 @@
     {
       "id": "sky",
       "kind": "letter",
-      "name": "🦋 空｜Bluesky",
-      "note": "Rooom 🐜 の六つの部屋（a Pot/reTup/eCas｜leg/pal/noa）と六文銭🏮から、贈り物のお知らせ。",
-      "feed": "https://bsky.app/profile/chelry.substack.com/rss",
+      "name": "🦋 空と蟻 🐜｜Antverse Bluesky",
+      "note": "Rooom 🐜 の六つの部屋（a Pot/reTup/eCas｜leg/pal/noa）と六文銭🏮から、贈り物のお知らせ。竹林の地下茎から、Antverse 🐜 が痕跡を青空へ。",
+      "feeds": [
+        "https://bsky.app/profile/chelry.substack.com/rss",
+        "https://bsky.app/profile/antverse.camp-us.net/rss"
+      ],
       "keep": 12,
       "excerpt": true,
       "items": [],
       "links": [
         { "label": "Bluesky ↗", "url": "https://bsky.app/profile/chelry.substack.com" },
+        { "label": "Antverse 🐜 ↗", "url": "https://bsky.app/profile/antverse.camp-us.net" },
         { "label": "rooom 🐜", "url": "https://listen.style/pl/273" }
       ]
     },
