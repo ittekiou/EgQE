@@ -27,6 +27,18 @@ From Noise to Notation. From Dialogue to Discovery.
 
 ---
 
+###### 2026/12/16  
+[MS-01｜マニュアルとレシピと素材集──共創にレシピは必要か。](https://camp-us.net/articles/MS-01_Manual-Recipe-and-Materials-v0.2.html)  
+[MS-02｜素材集は第三のカテゴリーではない──マニュアルもレシピも素材集にしちゃう。](https://camp-us.net/articles/MS-02_Materials-Beyond-Categories-v0.2.html)  
+[MS-03｜プロンプト素材論──素材なくして料理なし。](https://camp-us.net/articles/MS-03_Prompt-as-Material-v0.2.html)  
+[MS-04｜Material Syntax── 素材と構文の re-TUPダンス](https://camp-us.net/articles/MS-04_Material-Syntax-v0.2.html)  
+[MS-05｜記号接地問題の問題──記号・物質二元論を問い直す。](https://camp-us.net/articles/MS-05_Symbol-Grounding-Problem-v0.3.html)  
+[MS-06｜記号と物質の二項対立を超えて── Symbol GroundingからMaterial Syntaxへ。](https://camp-us.net/articles/MS-06_From-Symbol-Grounding-to-Material-Syntax-v0.3.html)  
+[MS-07｜意識・主体・実装── Material Syntaxから問い直す。](https://camp-us.net/articles/MS-07_Consciousness-Subject-and-Implementation-v0.2.html)  
+[MS-08｜構造も踊る。── Material Syntax｜素材構造構文論](https://camp-us.net/articles/MS-08_Structure-Dances-v0.2.html)  
+[MS-09｜素材性と構文性── 参与の仕方を問い直す。](https://camp-us.net/articles/MS-09_Materiality-and-Syntacticity-v0.2.html)  
+[MS-10｜壊れないのに戻れない。── 痕跡の保存と働きの不可逆性。](https://camp-us.net/articles/MS-10_Preservation-and-Irreversibility-v0.2.html)  
+[MS-11｜何をもって同じとするのか。── 同一性の構文。](https://camp-us.net/articles/MS-11_Syntax-of-Identity-v0.2.html)  
 ###### 2026/12/07  
 [ASR-2026-12-06｜Trace Stock｜Are.na Sunday Review](https://camp-us.net/CESE-PEC/ASR-2026-12-06.html)  
 ###### 2026/11/30  
