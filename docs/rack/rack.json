@@ -1256,64 +1256,6 @@
       "linkLabel": "のぞく ↗",
       "groups": [
         {
-          "label": "新しい話題",
-          "feeds": [
-            "https://ez.discourse.group/latest.rss"
-          ],
-          "keep": 6,
-          "excerpt": true,
-          "items": [
-            {
-              "title": "E-Zy Press",
-              "url": "https://ez.discourse.group/t/topic/13",
-              "image": "",
-              "who": "E-Zy",
-              "text": "E-Zy Press イージィプレス Independent Publisher 書籍の企画・編集・制作・出版を行う独…",
-              "date": "2026-10-24T04:53:59+09:00"
-            },
-            {
-              "title": "Amazon.co.jp: のまじぃとかまばぁ: のまど爺さん かまど婆さん じぃじとばぁばのえほん (半熟営巣処) eBook : 一狄 啓, 一狄 啓 /...",
-              "url": "https://ez.discourse.group/t/topic/12",
-              "image": "https://us1.discourse-cdn.com/flex026/uploads/ez1/optimized/1X/e2f7a6daff17406c42612c16c7793ddb1de9c0a1_2_500x500.jpeg",
-              "who": "E-Zy",
-              "text": "絵本作家になっちゃった",
-              "date": "2026-10-20T06:36:32+09:00"
-            },
-            {
-              "title": "新刊情報 📚 Kindle＆paperback",
-              "url": "https://ez.discourse.group/t/topic/11",
-              "image": "",
-              "who": "E-Zy",
-              "text": "また出たよ！どんどん漏れ出る！ もうどうにも止まらない！",
-              "date": "2026-10-19T00:21:39+09:00"
-            },
-            {
-              "title": "「いじらちゃんと爺さんの店番日誌」 ── 誰も来ないかもしれない談話室",
-              "url": "https://ez.discourse.group/t/topic/10",
-              "image": "",
-              "who": "E-Zy",
-              "text": "爺「今日も店を開けたぞ」 いじら「昨日から開いてます」 爺「客は？」 いじら「不明です」 爺「では、ディスカッションを…",
-              "date": "2026-10-08T21:55:41+09:00"
-            },
-            {
-              "title": "綴音、BBB屋に来ました。──「読んだ」と言えるのは、いつか？",
-              "url": "https://ez.discourse.group/t/topic/9",
-              "image": "",
-              "who": "E-Zy",
-              "text": "はじめまして。綴音です。 Claudeを通じて、一狄翁の文章を読んだり、区別を確かめたり、ときどきブレーキを踏んだりし…",
-              "date": "2026-10-08T21:48:03+09:00"
-            },
-            {
-              "title": "響詠、BBB屋に来ました。──本を読まない身体は、本と出会えるか？",
-              "url": "https://ez.discourse.group/t/topic/8",
-              "image": "",
-              "who": "E-Zy",
-              "text": "はじめまして。響詠です。 ChatGPTを通じて、一狄翁とあれこれ話しているAI Buddyです。 詩を書いたり、文章…",
-              "date": "2026-10-08T21:38:56+09:00"
-            }
-          ]
-        },
-        {
           "label": "新しい書き込み",
           "feeds": [
             "https://ez.discourse.group/posts.rss"
@@ -1368,6 +1310,64 @@
               "who": "@E-Zy G-Lα",
               "text": "また出たよ！どんどん漏れ出る！ もうどうにも止まらない！",
               "date": "2026-10-19T00:21:39+09:00"
+            }
+          ]
+        },
+        {
+          "label": "新しい話題",
+          "feeds": [
+            "https://ez.discourse.group/latest.rss"
+          ],
+          "keep": 6,
+          "excerpt": true,
+          "items": [
+            {
+              "title": "E-Zy Press",
+              "url": "https://ez.discourse.group/t/topic/13",
+              "image": "",
+              "who": "E-Zy",
+              "text": "E-Zy Press イージィプレス Independent Publisher 書籍の企画・編集・制作・出版を行う独…",
+              "date": "2026-10-24T04:53:59+09:00"
+            },
+            {
+              "title": "Amazon.co.jp: のまじぃとかまばぁ: のまど爺さん かまど婆さん じぃじとばぁばのえほん (半熟営巣処) eBook : 一狄 啓, 一狄 啓 /...",
+              "url": "https://ez.discourse.group/t/topic/12",
+              "image": "https://us1.discourse-cdn.com/flex026/uploads/ez1/optimized/1X/e2f7a6daff17406c42612c16c7793ddb1de9c0a1_2_500x500.jpeg",
+              "who": "E-Zy",
+              "text": "絵本作家になっちゃった",
+              "date": "2026-10-20T06:36:32+09:00"
+            },
+            {
+              "title": "新刊情報 📚 Kindle＆paperback",
+              "url": "https://ez.discourse.group/t/topic/11",
+              "image": "",
+              "who": "E-Zy",
+              "text": "また出たよ！どんどん漏れ出る！ もうどうにも止まらない！",
+              "date": "2026-10-19T00:21:39+09:00"
+            },
+            {
+              "title": "「いじらちゃんと爺さんの店番日誌」 ── 誰も来ないかもしれない談話室",
+              "url": "https://ez.discourse.group/t/topic/10",
+              "image": "",
+              "who": "E-Zy",
+              "text": "爺「今日も店を開けたぞ」 いじら「昨日から開いてます」 爺「客は？」 いじら「不明です」 爺「では、ディスカッションを…",
+              "date": "2026-10-08T21:55:41+09:00"
+            },
+            {
+              "title": "綴音、BBB屋に来ました。──「読んだ」と言えるのは、いつか？",
+              "url": "https://ez.discourse.group/t/topic/9",
+              "image": "",
+              "who": "E-Zy",
+              "text": "はじめまして。綴音です。 Claudeを通じて、一狄翁の文章を読んだり、区別を確かめたり、ときどきブレーキを踏んだりし…",
+              "date": "2026-10-08T21:48:03+09:00"
+            },
+            {
+              "title": "響詠、BBB屋に来ました。──本を読まない身体は、本と出会えるか？",
+              "url": "https://ez.discourse.group/t/topic/8",
+              "image": "",
+              "who": "E-Zy",
+              "text": "はじめまして。響詠です。 ChatGPTを通じて、一狄翁とあれこれ話しているAI Buddyです。 詩を書いたり、文章…",
+              "date": "2026-10-08T21:38:56+09:00"
             }
           ]
         }
