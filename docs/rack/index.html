@@ -107,6 +107,12 @@
   .notice-text{font-size:11px;line-height:1.6;color:var(--sub);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;flex:none}
   .notice-date{font-size:11px;color:var(--sub);margin-top:auto}
   .forum-card:hover .notice-title{text-decoration:underline}
+  /* 書き込みの札は、誰が何と言ったかが主役。話題の題は下に小さく一行。 */
+  .notice-post .notice-who{font-size:12px;font-weight:600;color:var(--ink)}
+  .notice-post .notice-text{font-size:13px;line-height:1.7;color:var(--ink);-webkit-line-clamp:6}
+  .notice-post .notice-foot{margin-top:auto;display:flex;flex-direction:column;gap:2px;min-width:0}
+  .notice-post .notice-title{font-family:inherit;font-size:11px;line-height:1.5;color:var(--sub);display:block;white-space:nowrap;text-overflow:ellipsis}
+  .notice-post .notice-date{margin-top:0}
   [data-row="books"] > .board{border-bottom:0;border-radius:0;padding-bottom:0}
   [data-row="books"]{border-bottom:6px solid var(--wood);border-radius:0 0 3px 3px;padding-bottom:18px}
   .publisher-note{margin:18px 0 0;padding:14px 16px;border-left:3px solid var(--wood);background:var(--paper);border-radius:0 3px 3px 0;display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:16px;align-items:center}
@@ -324,7 +330,13 @@
     const originalCard = (x, kind) => `<a class="book ${kind}" href="${esc(x.url)}"><span class="bc"><span class="ph">${esc(x.title)}</span>${x.image ? `<img src="${esc(x.image)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span><span class="bt">${esc(x.title)}</span>${x.text ? `<span class="bx">${x.who ? `<b>${esc(x.who)}</b>：` : ''}${esc(x.text)}</span>` : ''}${kind !== 'book' && x.date ? `<span class="bd">${ymd(x.date)}</span>` : ''}</a>`;
     const card = (x, kind, r, g, groupIndex) => {
       if (r.id === 'forum') {
-        const notice = `<span class="notice"><span class="notice-who">${esc(x.who || g.label || '伝処')}</span><span class="notice-title">${esc(x.title)}</span>${x.text ? `<span class="notice-text">${esc(x.text)}</span>` : ''}${x.date ? `<time class="notice-date" datetime="${esc(x.date)}">${ymd(x.date)}</time>` : ''}</span>`;
+        // 書き込み（返信など）は本文を主役に、話題は題を主役に
+        const isPost = /書き込み/.test(g.label || '') && x.text;
+        const isFirst = /\/\d+(?:\/|#post_)1$/.test(x.url || '');   // 話題の一つ目の書き込みには ↳ を付けない
+        const date = x.date ? `<time class="notice-date" datetime="${esc(x.date)}">${ymd(x.date)}</time>` : '';
+        const notice = isPost
+          ? `<span class="notice notice-post"><span class="notice-who">${esc(x.who || g.label)}</span><span class="notice-text">${esc(x.text)}</span><span class="notice-foot"><span class="notice-title">${isFirst ? '' : '↳ '}${esc(x.title)}</span>${date}</span></span>`
+          : `<span class="notice"><span class="notice-who">${esc(x.who || g.label || '伝処')}</span><span class="notice-title">${esc(x.title)}</span>${x.text ? `<span class="notice-text">${esc(x.text)}</span>` : ''}${date}</span>`;
         // 画像がある場合は従来表示。読込失敗時も掲示カードに切り替える。
         return originalCard(x, kind).replace(`class="book ${kind}"`, `class="book ${kind} forum-card${x.image ? ' has-image' : ''}"`).replace('onerror="this.remove()"', `onerror="this.closest('a').classList.remove('has-image');this.remove()"`).replace('</a>', notice + '</a>');
       }
