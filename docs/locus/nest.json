@@ -4,7 +4,7 @@
   "url": "https://camp-us.net/locus/",
   "about": "Hic LOCUS, hinc salta.（此処が LOCUS。此処から跳べ。）— LoCo-Mo いつも。ここから。",
   "lang": "ja",
-  "updated": "2026-11-05",
+  "updated": "2026-12-20",
   "feeds": [
     {
       "title": "Living RACKs｜SCREP -処-（全部盛り）",
@@ -49,6 +49,10 @@
     {
       "name": "CESE PEC｜排泄猛者倶楽部",
       "url": "https://ittekiou.github.io/CESE-PEC/"
+    },
+    {
+      "name": "おじさんの手慰み（てなぐさみ）",
+      "url": "https://wanderingdj.net/"
     }
   ]
 }
