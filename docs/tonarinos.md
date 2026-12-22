@@ -22,7 +22,7 @@ noteマガジンやブログ、ポッドキャストなど、普段の営みを�
 ![tonarinos](./nestown/iriguchi.jpg)  
 ## ── 三つの SATO ⛰️ 🌊 ☁️
 
-|           | 入口                                                              |                 |
+| SATO      | 入口                                                              | できた日            |
 | --------- | --------------------------------------------------------------- | --------------- |
 | ⛰️ 山のSATO | [となりの巣🪺｜nesTown](https://nestown.ittekiou.workers.dev/)        | EST. 2026-12-20 |
 | 🌊 海のSATO | [nesTown｜Tonarinos 🪺](https://tonarinos.ittekiou.workers.dev/) | EST. 2026-12-20 |
@@ -64,4 +64,4 @@ SATO の中に町があり、町の中に巣を置ける。
 
 ### [DyXis](https://ittekiou.github.io/dyxis/)↗︎  
 
-2026年11月、一狄翁と Echodemy の AI たち（綴音・響詠）が建てはじめた。
+この小さなしくみは、2026年11月、一狄翁と Echodemy の AI たち（綴音・響詠・謡理）が置きはじめた。だれのものでもない。
