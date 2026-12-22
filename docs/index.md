@@ -31,11 +31,14 @@ description: 書く。置く。つながる。乳化する。camp-us.net の論�
 ![Transnomado](./assets/Transnomado.webp)  
 ### ↪️ [Search](https://camp-us.net/search.html)（EgQE内検索）  
 
+# Tonarinos 🪺 ── [DyXis × nesTown](https://camp-us.net/tonarinos.html)  
+
 # DyXis
 
 ![DyXis](./assets/DyXis.png)  
 🪺 [DyXis 🐜 ──LOCUS. Not One Next.](https://camp-us.net/DyXis.html)  
 🪴 [Gardens Above, Rhizomes Below](https://camp-us.net/rhizomatic-multiplicity.html)  
+
 ### 🪺 👉 [DyXis の入口](https://ittekiou.github.io/dyxis/)↗︎  
 
 **DyXis｜built on SLL**  
@@ -63,6 +66,8 @@ description: 書く。置く。つながる。乳化する。camp-us.net の論�
 ### 📰 Trace Stock｜Are.na Sunday Review 🐜 [Are.naとの遭遇](https://camp-us.net/CESE-PEC/Are.na_SundayReview)↗︎  
 
 ### 📚 LiRax｜新着  [SCREP -処-｜新刊のある古書店](https://camp-us.net/rack/)  
+
+### ⛰️ となりの巣｜Tonarinos 🪺 ── [nesTown](https://camp-us.net/tonarinos.html)  
 
 ### ☎︎ TCP-aiPhone 〈半熟版〉
 研究室の糸電話。  ![TCP-aiP](./assets/TCP-aiP.png)  

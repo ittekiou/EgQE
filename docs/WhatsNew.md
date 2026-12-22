@@ -27,6 +27,8 @@ From Noise to Notation. From Dialogue to Discovery.
 
 ---
 
+###### 2026/12/22  
+[となりの巣｜Tonarinos 🪺 ── DyXis × nesTown](https://camp-us.net/tonarinos.html)  
 ###### 2026/12/16  
 [MS-01｜マニュアルとレシピと素材集──共創にレシピは必要か。](https://camp-us.net/articles/MS-01_Manual-Recipe-and-Materials-v0.2.html)  
 [MS-02｜素材集は第三のカテゴリーではない──マニュアルもレシピも素材集にしちゃう。](https://camp-us.net/articles/MS-02_Materials-Beyond-Categories-v0.2.html)  
