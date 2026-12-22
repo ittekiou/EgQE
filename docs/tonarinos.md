@@ -9,7 +9,7 @@ description: 巣を置いた。札を立てた。町ができた。街になる�
 
 ## ── DyXis × nesTown
 
-## [DyXis 🧭──SNS Next ≠ SNS.](https://camp-us.net/DyXis.html)↗︎  
+## [DyXis 🧭──SNS Next ≠ SNS.](https://camp-us.net/DyXis.html)  
 
 自分の場所に、小さな札を一枚置く。それだけで、つながれる。
 札をたどると、巣と巣をつなぐ地図ができる。
