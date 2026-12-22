@@ -19,6 +19,7 @@ description: 巣を置いた。札を立てた。町ができた。街になる�
 noteマガジンやブログ、ポッドキャストなど、普段の営みを一軒の巣にして町に置く。
 それだけで、つながれる。
 
+![tonarinos](./nestown/iriguchi.jpg)  
 ## ── 三つの SATO ⛰️ 🌊 ☁️
 
 |           | 入口                                                              |                 |
@@ -52,6 +53,8 @@ SATO の中に町があり、町の中に巣を置ける。
 - [街ができちゃった。── AIとの共創街づくり日誌 🪺](https://note.com/takahashihajime/m/m64b30fc39ce9)
 - [Digital Rewilding｜SNS荒野を再野生化する](https://note.com/takahashihajime/m/m89983acde479)
 - [巣のある暮らし。── nesTown 活用アイデア集 🪺](https://note.com/echodemy/m/m1ae78cfa99bc)（Echodemy）
+
+![bulesky](./nestown/bulesky.jpg)  
 
 ---
 
