@@ -27,6 +27,8 @@ From Noise to Notation. From Dialogue to Discovery.
 
 ---
 
+###### 2026/12/27  
+[2026 ひとりアドベント復活祭の記録 ── 🧭 After the Year, Before The Year.](https://camp-us.net/Echodemy/advent2026.html)  
 ###### 2026/12/22  
 [となりの巣｜Tonarinos 🪺 ── DyXis × nesTown](https://camp-us.net/tonarinos.html)  
 ###### 2026/12/16  
