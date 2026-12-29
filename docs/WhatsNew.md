@@ -27,6 +27,8 @@ From Noise to Notation. From Dialogue to Discovery.
 
 ---
 
+###### 2026/12/29  
+[Authorship Trace｜共著問題の足跡（標本 v0.2）](https://camp-us.net/Nukadoko/Authorship_Trace_2026-12-29.html)  
 ###### 2026/12/28  
 [2026 ひとりアドベント復活祭｜年末総決算 ── 🧭 data編](https://camp-us.net/Echodemy/advent2026data.html)  
 ###### 2026/12/27  
