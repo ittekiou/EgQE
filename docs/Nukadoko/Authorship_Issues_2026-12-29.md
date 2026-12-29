@@ -7,7 +7,7 @@ title: 共著問題の論点整理（暫定 v0.2）
 **暫定 v0.2**
 2026-12-29
 状態：論点の書き出し。答えは書かない。共著論ではない
-もとの標本：Authorship Trace｜共著問題の足跡（v0.2）
+もとの標本：[Authorship Trace｜共著問題の足跡（標本 v0.2）](https://camp-us.net/Nukadoko/Authorship_Trace_2026-12-29.html)  
 隣の床：[ND｜著者性ぬか床](https://camp-us.net/Nukadoko/ND_Authorship_Nukadoko_2026-09-20.html)
 
 ---
