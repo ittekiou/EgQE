@@ -75,7 +75,10 @@ Nukadoko とは、それを置く場所である。
 [ND-261102_deixis](https://camp-us.net/Nukadoko/ND-261102_deixis.html)  
 [ND-201104_ALSOK-to-ARC](https://camp-us.net/Nukadoko/ND-201104_ALSOK-to-ARC.html)  
 
-
+## Dec
+[ND-261229_Authorship](https://camp-us.net/Nukadoko/ND-261229_Authorship.html)  
+[共著問題の論点整理（暫定 v0.2）](https://camp-us.net/Nukadoko/Authorship_Issues_2026-12-29.html)  
+[Authorship Trace｜共著問題の足跡（標本 v0.2）](https://camp-us.net/Nukadoko/Authorship_Trace_2026-12-29.html)  
 
 
 [ND_filename](https://camp-us.net/Nukadoko/.html)  
