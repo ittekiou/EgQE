@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write   # 届いた言及（webmentions.json）と、蔵出しの台帳（dugout.json）を箱に残すため
+  contents: write   # 帳簿（webmentions.json と dugout.json）を ledger の枝に残すため
   pages: write
   id-token: write
 
@@ -27,6 +27,21 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Build search index
         run: python3 tools/build_search_index.py docs
+      # 帳簿（webmentions.json と dugout.json）は、main ではなく「ledger」という枝に置く。
+      # main は保護されていて、ロボットは書き込めないため。
+      - name: Open the ledger (branch "ledger")
+        continue-on-error: true   # まだ枝がない初回や、取り出せないときも、先へ進む
+        run: |
+          if git fetch --depth=1 origin ledger; then
+            for f in webmentions.json dugout.json; do
+              if git show "FETCH_HEAD:$f" > "$RUNNER_TEMP/$f" 2>/dev/null; then
+                cp "$RUNNER_TEMP/$f" "docs/rack/$f"
+                echo "ledger: $f を取り出した"
+              fi
+            done
+          else
+            echo "ledger: まだ枝がない（初回）か、取り出せない"
+          fi
       - name: Refresh Living RACK (note RSS)
         run: python3 tools/update_rack.py docs/rack/rack.json
         continue-on-error: true   # noteが応答しなくても、サイトの公開は止めない
@@ -37,16 +52,35 @@ jobs:
         continue-on-error: true   # webmention.io が応答しなくても、サイトの公開は止めない
         env:
           WEBMENTION_IO_TOKEN: ${{ secrets.WEBMENTION_IO_TOKEN }}
-      - name: Keep webmentions and dugout in the box (only when changed)
+      - name: Keep the ledger (branch "ledger", only when changed)
         continue-on-error: true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/rack/webmentions.json 2>/dev/null || true
-          git add docs/rack/dugout.json 2>/dev/null || true
-          git diff --cached --quiet && exit 0
-          git commit -m "Collect webmentions and dugout"
-          git push || (git pull --rebase --autostash && git push) || git rebase --abort
+          export GIT_INDEX_FILE="$RUNNER_TEMP/ledger.index"   # main の手元には触らず、帳簿だけの包みを作る
+          parent=""
+          if git fetch --depth=1 origin ledger; then
+            parent=$(git rev-parse FETCH_HEAD)
+            git read-tree "$parent"
+          else
+            git read-tree --empty
+          fi
+          n=0
+          for f in webmentions.json dugout.json; do
+            if [ -s "docs/rack/$f" ]; then
+              blob=$(git hash-object -w "docs/rack/$f")
+              git update-index --add --cacheinfo "100644,$blob,$f"
+              n=$((n+1))
+            fi
+          done
+          if [ "$n" = 0 ]; then echo "ledger: 残すものなし"; exit 0; fi
+          tree=$(git write-tree)
+          if [ -n "$parent" ] && [ "$tree" = "$(git rev-parse "$parent^{tree}")" ]; then
+            echo "ledger: 変わりなし"; exit 0
+          fi
+          commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m "Keep the ledger (webmentions, dugout)")
+          git push origin "$commit:refs/heads/ledger"
+          echo "ledger: 帳簿を残した"
       - name: Build with Jekyll (same as classic GitHub Pages)
         uses: actions/jekyll-build-pages@v1
         with:
