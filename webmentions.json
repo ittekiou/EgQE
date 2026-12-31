@@ -1,0 +1,22 @@
+{
+  "domain": "camp-us.net",
+  "updated": "2026-12-31T05:46:12+00:00",
+  "items": [
+    {
+      "wm-id": 2051004,
+      "wm-property": "mention-of",
+      "wm-source": "https://note.com/takahashihajime/n/n28a6237249e8",
+      "wm-target": "https://camp-us.net/Echodemy.html",
+      "wm-received": "2026-11-14T14:49:07Z",
+      "url": "https://note.com/takahashihajime/n/n28a6237249e8"
+    },
+    {
+      "wm-id": 2050996,
+      "wm-property": "mention-of",
+      "wm-source": "https://note.com/takahashihajime/n/n9f550765beed",
+      "wm-target": "https://camp-us.net/",
+      "wm-received": "2026-11-14T14:40:32Z",
+      "url": "https://note.com/takahashihajime/n/n9f550765beed"
+    }
+  ]
+}
