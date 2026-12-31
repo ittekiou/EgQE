@@ -356,6 +356,111 @@ def fill_group(grp, rid, sort=True):
             print(f"keep row {rid}: 前回の中身も見つからず", file=sys.stderr)
 
 
+# ---- 🎋 蔵出し｜Dug Out（BASE の古書店「処 SHO」の棚） ----
+# 店のRSSは「いま並んでいる本」しか知らない。消えた本は、前回公開した rack.json と見くらべて、
+# こちらで覚えておく（items＝雪中蔵出し、gone＝雨後旅立ち）。
+# 棚の設定はここに書いてあるので、rack.json は触らなくてよい。
+DUGOUT = {
+    "id": "dugout",
+    "name": "🎋 蔵出し｜Dug Out",
+    "note": "掘り出した本。処 SHOへ。",
+    "kind": "dugout",
+    "link": "https://ezyp.theshop.jp",
+    "linkLabel": "お店 ↗",
+    "feed": "https://thebase.com/note_store/note_store_apps_rss/feed/8ea6d0a2db14008249b36dfca83c19177d79afd3",
+}
+DUGOUT_FULL = 10         # RSSにこれ以上並んでいて、古い端から消えた本は「押し出された」かもしれないので、旅立たせない
+DUGOUT_CLOSED_DAYS = 3   # 二冊以上がいっぺんに消えたら店の都合と見て、この日数だけ待つ
+
+
+def read_dugout(feed_url):
+    data = re.sub(rb"&(?!(?:[A-Za-z][A-Za-z0-9]*|#[0-9]+|#x[0-9A-Fa-f]+);)", b"&amp;", fetch(feed_url))
+    root = ET.fromstring(data)
+    if root.find("channel") is None:
+        raise ValueError("RSS の形ではない")
+    out = []
+    for it in root.iter("item"):
+        price = next(((e.text or "").strip() for e in it if e.tag.endswith("}price")), "")
+        voice = re.search(r"https://listen\.style/p/[\w-]+/[\w-]+", html.unescape(it.findtext("description") or ""))
+        x = {
+            "title": (it.findtext("title") or "").strip(),
+            "url": (it.findtext("link") or "").strip(),
+            "image": item_image(it),
+            "price": price,
+            "voice": voice.group(0) if voice else "",
+            "listed": any_date(it.findtext("pubDate")) or "",
+            # 棚に出た日：pubDate は商品を登録した時刻らしいので、更新時刻のほうを使う。
+            # 一度決めたら fill_dugout が引き継ぐので、あとで説明を直しても変わらない
+            "date": any_date(it.findtext("lastBuildDate")) or any_date(it.findtext("pubDate")),
+        }
+        if x["title"] and x["url"]:
+            out.append(x)
+    return out
+
+
+def previous_dugout():
+    """前回の棚。ここが読めないと旅立った本を忘れてしまうので、三回まで読み直す。"""
+    url = PAGE + "rack.json"
+    for i in range(3):
+        if _PREV.get(url, {}).get("rows"):
+            break
+        if i:
+            time.sleep(5)
+        _PREV.pop(url, None)
+        previous_group(url, "dugout")
+    return previous_group(url, "dugout")
+
+
+def fill_dugout(row, now=None):
+    now = now or datetime.now(JST).replace(microsecond=0)
+    prev = previous_dugout()
+    live, gone = prev.get("items", []), prev.get("gone", [])
+    try:
+        cur = read_dugout(row["feed"])
+    except Exception as e:                      # 読めない日は、前回の棚のまま
+        print(f"skip row dugout: {type(e).__name__}: {e}", file=sys.stderr)
+        row["items"], row["gone"] = live, gone
+        if prev.get("closed_since"):
+            row["closed_since"] = prev["closed_since"]
+        return
+    have = {x["url"] for x in cur}
+    first = {x["url"]: x for x in gone + live}
+    for x in cur:                               # 前からある本は、棚に出た日をそのまま
+        old = first.get(x["url"])
+        if old and old.get("date"):
+            x["date"] = old["date"]
+    missing = [x for x in live if x["url"] not in have]
+    stay = []
+    row.pop("closed_since", None)
+    if not cur and len(live) >= 2:
+        since = prev.get("closed_since") or now.isoformat()
+        if now - datetime.fromisoformat(since) < timedelta(days=DUGOUT_CLOSED_DAYS):
+            row["closed_since"] = since
+            stay, missing = missing, []
+            print("row dugout: 全部いっぺんに消えた。店の都合かもしれないので、前回のまま待つ")
+    elif len(cur) >= DUGOUT_FULL:
+        oldest = min(x["listed"] for x in cur)
+        fresh = sum(1 for x in cur if x["url"] not in first)
+        pushed = [x for x in missing if x.get("held") or (fresh and x.get("listed", "") < oldest)]
+        for x in pushed:
+            x["held"] = True
+            print(f"row dugout: 確認待ち（RSSの端から押し出されたかも）: {x['title']}")
+        stay = pushed
+        missing = [x for x in missing if x not in pushed]
+    for x in missing:
+        print(f"row dugout: 雨後旅立ち: {x['title']}")
+    left = [{"title": x["title"], "url": x["url"], "image": x.get("image", ""), "voice": x.get("voice", ""),
+             "date": x.get("date"), "left": now.isoformat()} for x in missing]
+    items = cur + stay
+    for x in items:
+        x["text"] = "　".join(t for t in ("❄️ 雪中蔵出し", x.get("price", "")) if t)
+    items.sort(key=lambda x: x.get("date") or "", reverse=True)
+    row["items"] = items
+    # RSSに戻ってきた本は、旅立ちから外す
+    row["gone"] = sorted(left + [x for x in gone if x["url"] not in have], key=lambda x: x["left"], reverse=True)
+    print(f"ok row dugout: 雪中 {len(row['items'])} / 雨後 {len(row['gone'])}")
+
+
 FEED_KEEP = 20    # 一本のRSSに載せる数（リーダー側は前の分を覚えているので、少なめでよい）
 PAGE = SITE + "/rack/"
 PR_NOTE = "新刊の項目にはAmazonアソシエイトリンクを含みます（PR）。"
@@ -563,7 +668,19 @@ def main(path):
             time.sleep(PAUSE)
         print(f"ok {m['id']}: {m['title'][:30]}")
 
+    # 🎋 蔵出しの段を、新刊本のすぐあとに足す（台帳に書いてあれば、そちらを使う）
+    rows = rack.setdefault("rows", [])
+    if not any(r.get("id") == "dugout" for r in rows):
+        at = next((i + 1 for i, r in enumerate(rows) if r.get("id") == "books"), 0)
+        rows.insert(at, dict(DUGOUT))
+
     for row in rack.get("rows", []):
+        if row.get("id") == "dugout":
+            try:
+                fill_dugout(row)
+            except Exception as e:              # 古書の棚で転んでも、ほかの段は続ける
+                print(f"skip row dugout: {type(e).__name__}: {e}", file=sys.stderr)
+            continue
         # 段の中を仕切るときは "groups": [{label, feeds, keep}, ...]。仕切らないなら段そのものが一つの組
         src = row.get("source", "")
         if src.startswith("whatsnew:"):
