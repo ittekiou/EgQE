@@ -357,8 +357,8 @@ def fill_group(grp, rid, sort=True):
 
 
 # ---- 🎋 蔵出し｜Dug Out（BASE の古書店「処 SHO」の棚） ----
-# 店のRSSは「いま並んでいる本」しか知らない。消えた本は、前回公開した rack.json と見くらべて、
-# こちらで覚えておく（items＝雪中蔵出し、gone＝雨後旅立ち）。
+# 店のRSSは「いま並んでいる本」しか知らない。消えた本は、箱に残した台帳 docs/rack/dugout.json と
+# 見くらべて、こちらで覚えておく（items＝雪中蔵出し、gone＝雨後旅立ち）。台帳は Actions が書く。
 # 棚の設定はここに書いてあるので、rack.json は触らなくてよい。
 DUGOUT = {
     "id": "dugout",
@@ -398,8 +398,23 @@ def read_dugout(feed_url):
     return out
 
 
-def previous_dugout():
-    """前回の棚。ここが読めないと旅立った本を忘れてしまうので、三回まで読み直す。"""
+def previous_dugout(ledger=None):
+    """前回の棚。まず箱の中の台帳（docs/rack/dugout.json）を読む。
+    台帳がまだない・壊れているときは、前回公開した rack.json から借りる。
+    返り値：(前回の棚, 台帳に書いてよいか)。前回がわからないときは、空の履歴で台帳を上書きしない。"""
+    broken = False
+    if ledger:
+        try:
+            with open(ledger, encoding="utf-8") as f:
+                d = json.load(f)
+            if isinstance(d.get("items"), list) and isinstance(d.get("gone"), list):
+                return d, True
+            broken = True
+        except FileNotFoundError:
+            pass
+        except Exception as e:
+            print(f"dugout.json が読めない: {e}", file=sys.stderr)
+            broken = True
     url = PAGE + "rack.json"
     for i in range(3):
         if _PREV.get(url, {}).get("rows"):
@@ -408,12 +423,24 @@ def previous_dugout():
             time.sleep(5)
         _PREV.pop(url, None)
         previous_group(url, "dugout")
-    return previous_group(url, "dugout")
+    known = bool(_PREV.get(url, {}).get("rows"))
+    if not known:
+        print("row dugout: 前回の棚がわからないので、台帳には書かない", file=sys.stderr)
+    return previous_group(url, "dugout"), known and not broken
 
 
-def fill_dugout(row, now=None):
+def save_dugout(ledger, row):
+    d = {k: row[k] for k in ("items", "gone", "closed_since") if k in row}
+    with open(ledger + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    import os
+    os.replace(ledger + ".tmp", ledger)
+
+
+def fill_dugout(row, now=None, ledger=None):
     now = now or datetime.now(JST).replace(microsecond=0)
-    prev = previous_dugout()
+    prev, known = previous_dugout(ledger)
     live, gone = prev.get("items", []), prev.get("gone", [])
     try:
         cur = read_dugout(row["feed"])
@@ -458,6 +485,8 @@ def fill_dugout(row, now=None):
     row["items"] = items
     # RSSに戻ってきた本は、旅立ちから外す
     row["gone"] = sorted(left + [x for x in gone if x["url"] not in have], key=lambda x: x["left"], reverse=True)
+    if ledger and known:
+        save_dugout(ledger, row)
     print(f"ok row dugout: 雪中 {len(row['items'])} / 雨後 {len(row['gone'])}")
 
 
@@ -677,7 +706,8 @@ def main(path):
     for row in rack.get("rows", []):
         if row.get("id") == "dugout":
             try:
-                fill_dugout(row)
+                import os
+                fill_dugout(row, ledger=os.path.join(os.path.dirname(path) or ".", "dugout.json"))
             except Exception as e:              # 古書の棚で転んでも、ほかの段は続ける
                 print(f"skip row dugout: {type(e).__name__}: {e}", file=sys.stderr)
             continue
