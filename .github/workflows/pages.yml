@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write   # 届いた言及（webmentions.json）を箱に残すため
+  contents: write   # 届いた言及（webmentions.json）と、蔵出しの台帳（dugout.json）を箱に残すため
   pages: write
   id-token: write
 
@@ -37,15 +37,16 @@ jobs:
         continue-on-error: true   # webmention.io が応答しなくても、サイトの公開は止めない
         env:
           WEBMENTION_IO_TOKEN: ${{ secrets.WEBMENTION_IO_TOKEN }}
-      - name: Keep webmentions in the box (only when changed)
+      - name: Keep webmentions and dugout in the box (only when changed)
         continue-on-error: true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/rack/webmentions.json 2>/dev/null || exit 0
+          git add docs/rack/webmentions.json 2>/dev/null || true
+          git add docs/rack/dugout.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
-          git commit -m "Collect webmentions"
-          git push || (git pull --rebase --autostash && git push)
+          git commit -m "Collect webmentions and dugout"
+          git push || (git pull --rebase --autostash && git push) || git rebase --abort
       - name: Build with Jekyll (same as classic GitHub Pages)
         uses: actions/jekyll-build-pages@v1
         with:
