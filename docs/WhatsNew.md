@@ -29,6 +29,8 @@ From Noise to Notation. From Dialogue to Discovery.
 
 ###### 2027/01/01  
 [NBS-01｜隣人なき群衆 ── Neighborship序説｜Crowds without Neighbors — Prolegomena to Neighborship](https://camp-us.net/articles/NBS-01_Crowds-without-Neighbors_Prolegomena.html)  
+###### 2026/12/30  
+[Principia Vita｜生命の境界──排泄と喪失は違う](https://camp-us.net/articles/Principia-Vita_Year-End-Trace-2026.html)  
 ###### 2026/12/29  
 [共著問題の論点整理（暫定 v0.2）](https://camp-us.net/Nukadoko/Authorship_Issues_2026-12-29.html)  
 [Authorship Trace｜共著問題の足跡（標本 v0.2）](https://camp-us.net/Nukadoko/Authorship_Trace_2026-12-29.html)  
