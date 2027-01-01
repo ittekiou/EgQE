@@ -1,11 +1,12 @@
 ---
-title: "生命の境界──排泄と喪失は違う"
+title: 生命の境界──排泄と喪失は違う
 date: 2026-12-30
-authors: "一狄翁 × 響詠 × 綴音"
+authors: 一狄翁 × 響詠 × 綴音
 series: Principia Vita
 type: Year-End Trace
 version: "0.2"
 status: Open / Dormant
+layout: math
 ---
 # 生命の境界──排泄と喪失は違う
 
