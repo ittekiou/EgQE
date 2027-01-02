@@ -526,6 +526,57 @@ def fill_dugout(row, now=None, ledger=None):
     print(f"ok row dugout: 雪中 {len(row['items'])} / 雨後 {len(row['gone'])}")
 
 
+# ---- 🎙 聲の段の戸：🐝 rooom の記事と、📮 PairCast のお便り ----
+# 🐝 は蜜壺（github.com/ittekiou/Honeystack）が書く踏み石帳から。回のURL → その回の記事のURL。
+STONES = "https://raw.githubusercontent.com/ittekiou/Honeystack/main/stones.json"
+BEES_KEEP = 3     # 一枚のカードに並べる 🐝 の数（新しいものから）
+PAIRCAST = {      # LISTEN の番組名 → PairCast の番組ページ。番組を足したら、ここに一行
+    "twilight": "https://www.paircast.jp/programs/0074",     # 六文銭
+    "hokkaido": "https://www.paircast.jp/programs/0075",     # 北海道之聲
+    "dialektik": "https://www.paircast.jp/programs/0076",    # Dear LekTik!
+    "aivism": "https://www.paircast.jp/programs/0077",       # AIv♡ISM
+}
+
+
+def episode_key(url):
+    """https://listen.style/p/番組/回 の形なら (番組, 回)。違えば None。"""
+    m = re.match(r"https://listen\.style/p/([\w-]+)/([\w-]+)/?(?:[?#].*)?$", url or "")
+    return m.groups() if m else None
+
+
+def attach_bees(row):
+    """聲の段の LISTEN の回に 🐝 と 📮 を結ぶ。踏み石帳が読めない日は、前回の 🐝 をそのまま使う。"""
+    try:
+        stones = {episode_key(u): v for u, v in json.loads(fetch(STONES).decode("utf-8"))["stones"].items()}
+    except Exception as e:
+        print(f"skip bees: {type(e).__name__}: {e}", file=sys.stderr)
+        stones = None
+    n = 0
+    for grp in (row.get("groups") or [row]):
+        before = {}
+        if stones is None:
+            prev = previous_group(PAGE + "rack.json", row.get("id"), grp.get("label") if row.get("groups") else None)
+            before = {episode_key(x.get("url")): x.get("bees", []) for x in prev.get("items", [])}
+        for x in grp.get("items", []):
+            key = episode_key(x.get("url"))
+            x.pop("bees", None)
+            x.pop("letter", None)
+            if not key:
+                continue
+            if stones is None:
+                bees = before.get(key, [])
+            else:
+                bees = [{"title": b["title"], "url": b["url"]} for b in
+                        sorted(stones.get(key, []), key=lambda b: b.get("date") or "", reverse=True)
+                        if b.get("url", "").startswith("https://rooom.listen.style/")][:BEES_KEEP]
+            if bees:
+                x["bees"] = bees
+                n += 1
+            if key[0] in PAIRCAST:
+                x["letter"] = PAIRCAST[key[0]]
+    print(f"ok bees: {n} episodes" + ("" if stones is not None else "（前回のまま）"))
+
+
 FEED_KEEP = 20    # 一本のRSSに載せる数（リーダー側は前の分を覚えているので、少なめでよい）
 PAGE = SITE + "/rack/"
 PR_NOTE = "新刊の項目にはAmazonアソシエイトリンクを含みます（PR）。"
@@ -758,6 +809,11 @@ def main(path):
             continue
         for grp in (row.get("groups") or [row]):
             fill_group(grp, row.get("id"), row.get("sort", True))
+        if row.get("id") == "voice":
+            try:
+                attach_bees(row)
+            except Exception as e:              # 戸が付かなくても、段はそのまま並べる
+                print(f"skip bees: {type(e).__name__}: {e}", file=sys.stderr)
 
     # 段どうしの重なり：「"skip_dupes_of": ["books"]」と書いた段からは、
     # その段（新刊本など）にもう並んでいるのと同じリンク先を外す。新刊は新刊の段にだけ並べる。
