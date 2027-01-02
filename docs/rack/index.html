@@ -65,6 +65,8 @@
   [data-row="books"] .book .bc img{object-fit:contain}
 
   .book .bc .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px;text-align:center;font-size:11px;color:var(--sub)}
+  /* 表紙の絵があるときは、うしろの題を隠す（絵が読めずに外れたら、題がまた出る） */
+  [data-row="books"] .bc .ph:has(+ img),[data-row="arena"] .bc .ph:has(+ img){visibility:hidden}
   .book.letter,.book.letter .bc,.book.audio,.book.audio .bc{width:150px}
   .book.letter .bc,.book.audio .bc{aspect-ratio:1/1}
   .book.video,.book.video .bc{width:220px}
