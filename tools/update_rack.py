@@ -202,7 +202,11 @@ def read_row(feed_url, sort=True):
             # Are.na の <source> は Amazon の商品ページ。Discourse の <source> は RSS 自身なので使わない
             own = (it.findtext("link") or "").strip()
             desc = it.findtext("description") or ""
+            to = ""
             if bluesky:
+                # 末尾のURL＝その投稿が知らせている先。「空と蟻」の段は、青空を経由せずここへ直に飛ばす
+                m = re.search(r"https://\S+$", desc.strip())
+                to = m.group(0) if m and not m.group(0).startswith("https://bsky.app/") else ""
                 # Bluesky公式RSSは、リンクカードのURLを本文の末尾に足して配る。棚では見せない
                 desc = re.sub(r"\s*https?://\S+", "", desc)
             if su and not re.search(r"\.(rss|xml)(\?|$)", su) and su != feed_url:
@@ -215,6 +219,7 @@ def read_row(feed_url, sort=True):
                 "title": ((it.findtext("title") or "").strip()
                           or (excerpt(desc) if bluesky else "")),
                 "url": link,
+                **({"to": to} if to else {}),
                 "image": item_image(it, ch_img),
                 "who": (it.findtext(f"{DC}creator") or "").strip(),
                 "text": excerpt(desc),
@@ -310,6 +315,10 @@ def fill_group(grp, rid, sort=True):
             except Exception as e:
                 print(f"skip row {rid}: {url[:60]}: {type(e).__name__}: {e}", file=sys.stderr)
                 time.sleep(PAUSE)
+    for x in got:
+        to = x.pop("to", "")
+        if to and rid == "sky":                 # 知らせの行き先があれば直に。なければ青空の投稿のまま
+            x["url"] = to
     if ok:
         if len(feeds) > 1:
             got.sort(key=lambda x: x["date"] or "", reverse=True)
