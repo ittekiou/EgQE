@@ -138,6 +138,12 @@
   .dugout .doors{display:flex;flex-wrap:wrap;gap:0 8px;margin-top:4px}
   .dugout .voice{display:inline-block;font-size:11px;color:var(--wood);padding:2px 0;text-underline-offset:3px;white-space:nowrap}
   .dugout .gone .bc{opacity:.5}
+  /* 🎙 聲：回のカードの下の戸。🐝 その回を読んだ記事（rooom）と、📮 番組へのお便り（PairCast） */
+  .bees{display:block;margin-top:4px}
+  .bees a{display:block;font-size:11px;line-height:1.5;color:var(--wood);padding:3px 0;text-underline-offset:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .face{display:block;text-decoration:none}
+  .book:has(.bees):hover .bt{text-decoration:none}
+  .face:hover .bt{text-decoration:underline !important}
   .dugout .gone .bt{color:var(--sub)}
   .dugout .gone:hover .bt{text-decoration:none}
   /* Are.na の段：新しくできた棚（チャンネル）は、段の下に小さな札で */
@@ -369,6 +375,10 @@
           : `<span class="notice"><span class="notice-who">${esc(x.who || g.label || '伝処')}</span><span class="notice-title">${esc(x.title)}</span>${x.text ? `<span class="notice-text">${esc(x.text)}</span>` : ''}${date}</span>`;
         // 画像がある場合は従来表示。読込失敗時も掲示カードに切り替える。
         return originalCard(x, kind).replace(`class="book ${kind}"`, `class="book ${kind} forum-card${x.image ? ' has-image' : ''}"`).replace('onerror="this.remove()"', `onerror="this.closest('a').classList.remove('has-image');this.remove()"`).replace('</a>', notice + '</a>');
+      }
+      if (r.id === 'voice' && ((x.bees || []).length || x.letter)) {
+        const d = (x.bees || []).map(b => `<a href="${esc(b.url)}" title="${esc(b.title)}">🐝 ${esc(b.title)}</a>`).join('') + (x.letter ? `<a href="${esc(x.letter)}">📮 お便り</a>` : '');
+        return `<div class="book ${kind}">${originalCard(x, kind).replace(`class="book ${kind}"`, 'class="face"')}<span class="bees">${d}</span></div>`;
       }
       if (r.id !== 'blog' && r.id !== 'monologue' && r.id !== 'sky') return originalCard(x, kind);
       // 店主のひとりごと（monologue）と、Rooom の三部屋の知らせ（sky）は、どちらもメモの装丁
