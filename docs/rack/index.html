@@ -135,7 +135,8 @@
   .dugout .book .bc{aspect-ratio:3/4}
   [data-row="books"] .dugout .book .bc img{object-fit:cover}
   .dugout .bp{display:block;font-size:12px;font-weight:600;margin-top:2px}
-  .dugout .voice{display:inline-block;font-size:11px;color:var(--wood);margin-top:4px;padding:2px 0;text-underline-offset:3px}
+  .dugout .doors{display:flex;flex-wrap:wrap;gap:0 8px;margin-top:4px}
+  .dugout .voice{display:inline-block;font-size:11px;color:var(--wood);padding:2px 0;text-underline-offset:3px;white-space:nowrap}
   .dugout .gone .bc{opacity:.5}
   .dugout .gone .bt{color:var(--sub)}
   .dugout .gone:hover .bt{text-decoration:none}
@@ -345,12 +346,13 @@
     const r = (data.rows || []).find(x => x.id === 'dugout') || {};
     const live = r.items || [], gone = r.gone || [];
     const pic = x => `<span class="bc"><span class="ph">${esc(x.title)}</span>${x.image ? `<img src="${esc(x.image)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span><span class="bt">${esc(x.title)}</span>`;
-    const voice = x => x.voice ? `<a class="voice" href="${esc(x.voice)}">🎙 語りを聴く</a>` : '';
+    // 🎙 語りを聴く（LISTEN to books）と 💬 談る（BBB屋の「古書店 -処-」）。話題が立っている本にだけ 💬 が出る
+    const doors = x => { const d = (x.voice ? `<a class="voice" href="${esc(x.voice)}">🎙 語りを聴く</a>` : '') + (x.talk ? `<a class="voice" href="${esc(x.talk)}">💬 談る</a>` : ''); return d ? `<span class="doors">${d}</span>` : ''; };
     const liveHtml = live.length
-      ? `<div class="books">${live.map(x => `<div class="book"><a class="old" href="${esc(x.url)}">${pic(x)}${x.price ? `<span class="bp">${esc(x.price)}</span>` : ''}</a>${voice(x)}</div>`).join('')}</div>`
+      ? `<div class="books">${live.map(x => `<div class="book"><a class="old" href="${esc(x.url)}">${pic(x)}${x.price ? `<span class="bp">${esc(x.price)}</span>` : ''}</a>${doors(x)}</div>`).join('')}</div>`
       : `<p class="empty">入荷なし。${Date.now() < Date.parse('2027-01-01T00:00:00+09:00') ? '明日、初売り。' : '雪の下で熟成中。'}</p>`;
     const goneHtml = gone.length
-      ? `<h3>🌧️ 雨後旅立ち<small>手元を離れた本。${gone.some(x => x.voice) ? '声は残っています。' : ''}</small></h3><div class="books">${gone.map(x => `<div class="book gone">${pic(x)}${voice(x)}</div>`).join('')}</div>` : '';
+      ? `<h3>🌧️ 雨後旅立ち<small>手元を離れた本。${gone.some(x => x.voice) ? '声は残っています。' : ''}</small></h3><div class="books">${gone.map(x => `<div class="book gone">${pic(x)}${doors(x)}</div>`).join('')}</div>` : '';
     return `<div class="dugout" id="dugout"><h2>${esc(r.name || '🎋 蔵出し｜Dug Out')}</h2><p class="note">${esc(r.note || '掘り出した本。処 SHOへ。')}　<a href="${esc(r.link || 'https://ezyp.theshop.jp')}">${esc(r.linkLabel || 'お店 ↗')}</a>　<a href="feed-dugout.xml">📡 RSS</a></p><h3>❄️ 雪中蔵出し<small>いま店に並んでいる本。</small></h3>${liveHtml}${goneHtml}</div>`;
   }
 
