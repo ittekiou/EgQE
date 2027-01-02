@@ -356,6 +356,49 @@ def fill_group(grp, rid, sort=True):
             print(f"keep row {rid}: 前回の中身も見つからず", file=sys.stderr)
 
 
+# ---- 🍮 新刊本｜Just Out（Are.na の棚をまるごと） ----
+# Are.na の RSS は一度に10件しか配らないので、全部もらえる API のほうを読む。
+# 冊数も並び順も Are.na の棚のとおり。Amazon へのリンクでないもの（LiRax の案内やチャンネル）は並べない。
+# 冊数を絞りたくなったら、rack.json の新刊本の段に "keep": 16 のように書く。
+ARENA_API = "https://api.are.na/v2/channels/{}/contents?per=100&page={}&sort=position&direction=desc"
+
+
+def read_arena(slug):
+    out, page = [], 1
+    while page <= 10:
+        got = json.loads(fetch(ARENA_API.format(slug, page)).decode("utf-8"))["contents"]
+        for b in got:
+            # RSS で読んでいたときと同じ住所になるように（&amp; だけ戻す）
+            url = ((b.get("source") or {}).get("url") or "").replace("&amp;", "&")
+            title = (b.get("title") or b.get("generated_title") or "").strip()
+            if title and re.match(r"https://([\w-]+\.)*(amazon\.[a-z.]+|amzn\.[a-z]+)/", url):
+                out.append({"block": f"https://www.are.na/block/{b['id']}", "title": title, "url": url,
+                            "image": ((b.get("image") or {}).get("display") or {}).get("url", ""),
+                            "date": any_date(b.get("updated_at"))})
+        if len(got) < 100:
+            break
+        page += 1
+        time.sleep(PAUSE)
+    if not out:
+        raise ValueError("本が一冊も読めない")
+    return out
+
+
+def fill_books(row):
+    """API が読めない日は RSS の10冊を先に並べ、残りは前回公開した棚から補う。両方だめなら前回のまま。"""
+    slug = row["feed"].split("/feed/")[0].rstrip("/").rsplit("/", 1)[-1]
+    try:
+        items = read_arena(slug)
+        print(f"ok row books: Are.na の棚から {len(items)}冊")
+    except Exception as e:
+        print(f"skip row books api: {type(e).__name__}: {e}", file=sys.stderr)
+        fill_group(row, "books", row.get("sort", True))
+        items = row.get("items") or []
+        have = {x["url"] for x in items}
+        items += [x for x in previous_group(PAGE + "rack.json", "books").get("items", []) if x.get("url") not in have]
+    row["items"] = items[:row["keep"]] if row.get("keep") else items
+
+
 # ---- 🎋 蔵出し｜Dug Out（BASE の古書店「処 SHO」の棚） ----
 # 店のRSSは「いま並んでいる本」しか知らない。消えた本は、箱に残した台帳 docs/rack/dugout.json と
 # 見くらべて、こちらで覚えておく（items＝雪中蔵出し、gone＝雨後旅立ち）。台帳は Actions が書く。
@@ -797,6 +840,9 @@ def main(path):
                 fill_dugout(row, ledger=os.path.join(os.path.dirname(path) or ".", "dugout.json"))
             except Exception as e:              # 古書の棚で転んでも、ほかの段は続ける
                 print(f"skip row dugout: {type(e).__name__}: {e}", file=sys.stderr)
+            continue
+        if row.get("id") == "books" and "www.are.na/" in (row.get("feed") or ""):
+            fill_books(row)
             continue
         # 段の中を仕切るときは "groups": [{label, feeds, keep}, ...]。仕切らないなら段そのものが一つの組
         src = row.get("source", "")
