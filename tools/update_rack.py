@@ -368,7 +368,9 @@ DUGOUT = {
     "link": "https://ezyp.theshop.jp",
     "linkLabel": "お店 ↗",
     "feed": "https://thebase.com/note_store/note_store_apps_rss/feed/8ea6d0a2db14008249b36dfca83c19177d79afd3",
+    "talk_feed": "https://ez.discourse.group/c/5-category/5.rss",   # BBB屋の「古書店 -処-」の部屋
 }
+TALK_FEED_FULL = 25      # 部屋のRSSにこれより少なければ、話題は全部載っていると見てよい
 DUGOUT_FULL = 10         # RSSにこれ以上並んでいて、古い端から消えた本は「押し出された」かもしれないので、旅立たせない
 DUGOUT_CLOSED_DAYS = 3   # 二冊以上がいっぺんに消えたら店の都合と見て、この日数だけ待つ
 
@@ -396,6 +398,38 @@ def read_dugout(feed_url):
         if x["title"] and x["url"]:
             out.append(x)
     return out
+
+
+def same_url(url, body):
+    """body の中に url がそのまま出てくるか（items/17 が items/171 に当たらないように、後ろも見る）。"""
+    return bool(url) and re.search(re.escape(url) + r"(?![\w-])", body) is not None
+
+
+def attach_talk(feed_url, books, first):
+    """💬 談る：BBB屋の「古書店 -処-」の部屋から、その本の話題を探して結ぶ。
+    話題の一つ目の書き込みに、その本の「お店のURL」か「語り（LISTEN）のURL」があれば、その本の話題。
+    いくつもあれば、題に書名が入っているもの、次に新しいものを選ぶ。見つからなければ戸は出さない。
+    部屋が読めない日や、話題が古くてRSSから押し出されたときは、前回の戸をそのまま使う。"""
+    talks, full = None, False
+    try:
+        items = list(ET.fromstring(fetch(feed_url)).iter("item"))
+        full = len(items) >= TALK_FEED_FULL
+        talks = [{"title": (it.findtext("title") or "").strip(),
+                  "url": (it.findtext("link") or "").strip(),
+                  "date": any_date(it.findtext("pubDate")) or "",
+                  "body": html.unescape(it.findtext("description") or "")} for it in items]
+    except Exception as e:
+        print(f"skip dugout talk: {type(e).__name__}: {e}", file=sys.stderr)
+    for x in books:
+        name = re.split(r"[｜|（(]", x["title"])[0].strip()
+        hit = [t for t in talks or [] if t["url"].startswith("https://")
+               and (same_url(x["url"], t["body"]) or same_url(x.get("voice"), t["body"]))]
+        if hit:
+            x["talk"] = max(hit, key=lambda t: (bool(name) and name in t["title"], t["date"]))["url"]
+        else:
+            x["talk"] = (first.get(x["url"]) or {}).get("talk", "") if talks is None or full else ""
+    if talks is not None:
+        print(f"ok dugout talk: {len(talks)} topics, {sum(1 for x in books if x['talk'])} books")
 
 
 def previous_dugout(ledger=None):
@@ -477,7 +511,7 @@ def fill_dugout(row, now=None, ledger=None):
     for x in missing:
         print(f"row dugout: 雨後旅立ち: {x['title']}")
     left = [{"title": x["title"], "url": x["url"], "image": x.get("image", ""), "voice": x.get("voice", ""),
-             "date": x.get("date"), "left": now.isoformat()} for x in missing]
+             "talk": x.get("talk", ""), "date": x.get("date"), "left": now.isoformat()} for x in missing]
     items = cur + stay
     for x in items:
         x["text"] = "　".join(t for t in ("❄️ 雪中蔵出し", x.get("price", "")) if t)
@@ -485,6 +519,8 @@ def fill_dugout(row, now=None, ledger=None):
     row["items"] = items
     # RSSに戻ってきた本は、旅立ちから外す
     row["gone"] = sorted(left + [x for x in gone if x["url"] not in have], key=lambda x: x["left"], reverse=True)
+    if row.get("talk_feed"):
+        attach_talk(row["talk_feed"], row["items"] + row["gone"], first)
     if ledger and known:
         save_dugout(ledger, row)
     print(f"ok row dugout: 雪中 {len(row['items'])} / 雨後 {len(row['gone'])}")
